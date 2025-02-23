@@ -25,6 +25,10 @@ li {
     list-style-type: none;
 }
 
+.header {
+    transition: transform 0.3s ease;
+}
+
 .logo-link {
     height: 27px;
     width: 93px;
@@ -89,6 +93,117 @@ li {
        }
    } 
 
+}
+
+.bentobox {
+    display: grid;
+    height: 100dvh;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 0.5rem;
+    grid-template-areas: 
+        "offerte offerte agnello"
+        "pane antipasti antipasti"
+        "piatti-vegetariani pollo pollo"
+        "pesce pesce riso"
+        "dolci bevande bevande"
+    ;
+    
+    .item1 {
+        grid-area: offerte;
+        border-radius: 20px 0 0 0;
+    }
+
+    .item2 {
+        grid-area: agnello;
+        border-radius: 0 20px 0 0;
+    }
+
+    .item3 {
+        grid-area: antipasti;
+    }
+
+    .item4 {
+        grid-area: pane;
+    }
+
+    .item5 {
+        grid-area: piatti-vegetariani;
+    }
+
+    .item6 {
+        grid-area: pollo;
+    }
+
+    .item7 {
+        grid-area: pesce;
+    }
+
+    .item8 {
+        grid: riso;
+    }
+    
+    .item9 {
+        grid-area: dolci;
+        border-radius: 0 0 0 20px;
+    }
+
+    .item10 {
+        grid-area: bevande;
+        border-radius: 0 0 20px 0;
+    }
+
+    a {
+        overflow: hidden;
+        box-shadow: rgba(0, 0, 0, 0.19) 0px 10px 20px, rgba(0, 0, 0, 0.23) 0px 6px 6px;
+        
+        img {
+            filter: brightness(57%);
+            transition: transform 0.5s ease;
+        }
+
+        img:hover {
+            transform: scale(1.1);
+        }
+    }
+}
+
+@media screen and (min-width:992px){
+    .bentobox {
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 1rem;
+        grid-template-areas: 
+        "offerte offerte agnello antipasti antipasti"
+        "pane piatti-vegetariani piatti-vegetariani pollo pollo"
+        "pesce pesce riso dolci bevande"
+    ;       
+
+        .item2 {
+            border-radius: 0px;
+        }
+
+        .item3 {
+            border-radius: 0 20px 0 0 ;
+        }
+
+        .item7 {
+            border-radius: 0 0 0 20px;
+        }
+        
+        .item8 {
+            border-radius: 0px;
+        }
+
+        .item9 {
+            border-radius: 0px;
+        }
+    
+        .item10 {
+            grid-area: bevande;
+            border-radius: 0 0 20px 0;
+        }
+    }
 }
 
 footer .container div:last-child {
