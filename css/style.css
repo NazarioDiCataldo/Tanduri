@@ -1,0 +1,102 @@
+@font-face {
+    font-family: 'Zuider Postduif';
+    src: url('../fonts/ZuiderPostduifDemo.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+  
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 18px;
+    background-color: #f6f6f6;
+}
+
+body {
+    font-size: clamp(0.937rem, 1rem + 0.21vw, 1rem);
+}
+
+ul,
+li {
+    list-style-type: none;
+}
+
+.logo-link {
+    height: 27px;
+    width: 93px;
+}
+
+@media screen and (min-width:768px) {
+    .logo-link {
+        width: 115px;
+    }
+}
+
+@media screen and (min-width:992px) {
+    .logo-link {
+        width: 105px;
+    }
+}
+
+.active {
+    /* margin-bottom: 1px solid #3A0D0E !important; */
+    font-weight: 600;
+}
+
+.icon-size {
+    font-size: 27px;
+    cursor: pointer;
+}
+
+@media screen and (min-width:992px){
+    .icon-size {
+        font-size: 18px;
+    }
+}
+
+.fs-1,
+.fs-2,
+.fs-3,
+.fs-4,
+.fs-5,
+.fs-6 {
+    font-family: 'Zuider Postduif', serif;
+}
+
+.text-small {
+    font-size: clamp(0.833rem, 0.089vw + 0.817rem, 0.889rem);
+}
+
+.text-extra-small {
+    font-size: clamp(0.778rem, 0.089vw + 0.762rem, 0.833rem);
+}
+
+.top-bar {
+    overflow: hidden;
+
+    .marquee {
+       width: 200%;
+       transition: transform 0.5s ease;
+   
+       p {
+            width: 100%;
+            white-space: nowrap;
+           
+       }
+   } 
+
+}
+
+footer .container div:last-child {
+    width: 100%;
+}
+
+@media screen and (min-width:992px) {
+    footer .container div:last-child {
+        width: auto;
+    }
+}
