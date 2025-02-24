@@ -3168,13 +3168,13 @@ textarea.form-control-lg {
   --bs-btn-color: #fff;
   --bs-btn-bg: rgb(111, 0, 2);
   --bs-btn-border-color: rgb(111, 0, 2);
-  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-color: #590002;
   --bs-btn-hover-bg: #5e0002;
   --bs-btn-hover-border-color: #590002;
   --bs-btn-focus-shadow-rgb: 133, 38, 40;
-  --bs-btn-active-color: #fff;
+  --bs-btn-active-color: #590002;
   --bs-btn-active-bg: #590002;
-  --bs-btn-active-border-color: #530002;
+  --bs-btn-active-border-color: #590002;
   --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
   --bs-btn-disabled-color: #fff;
   --bs-btn-disabled-bg: rgb(111, 0, 2);

@@ -34,9 +34,9 @@
                 <a href="index.html" class="logo-link"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
                   <div class="d-flex gap-3">
                     <div class="d-flex d-lg-none align-items-center gap-3">
-                      <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
-                      <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
-                      <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-person text-primary icon-size" href="profilo.html"></a></li>
+                      <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
+                      <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
+                      <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-person text-primary icon-size" href="profilo.html"></a></li>
                     </div>
                     <button class="navbar-toggler bg-white border-0 p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="offcanvasTop">
                       <span class="navbar-toggler-icon"></span>
@@ -86,14 +86,37 @@
         </div>
     </header>
 
+    <!-- hero section --> 
+    <section class="container-fluid px-0 hero">
+      <div class="container-fluid px-0">
+        <div class="row m-0">
+          <div class="col-12 col-lg-6 d-flex flex-column justify-content-center text-lg-start m-responsive bg-secondary">
+            <h1 class="fs-1 text-primary mb-3">What is Lorem Ipsum</h1>
+            <p class="mb-3 ">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s</p>
+            <a href="menu.html" class="btn btn-primary">Consulta il menù</a>
+          </div>
+          <div class="col-12 col-lg-6 px-0 mb-3 mb-lg-0 bg-secondary wrapper">
+            <div class="slider-wrapper p-responsive">
+              <div class="food-slider" data-mouse-down-at='0' data-prev-percentage="0"></div>
+              <div class="food-controls"></div>
+              <div class="arrow d-none d-lg-block">
+                <button id="prev" type="button" class="btn btn-outline-primary"><</button>
+                <button id="next" type="button" class="btn btn-outline-primary">></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- bentobox -->
-    <div class="container-fluid px-md-0 my-6 my-lg-7">
+    <section class="container-fluid px-md-0 my-6 my-lg-7">
       <div class="container px-0">
         <div class="bentobox">
           <a href="menu.html?category=offerte" class="item1 position-relative"><img src="img/offerte.jpg" alt="Immagine delle offerte del giorno" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle">Offerte</p></a>
           <a href="menu.html?category=agnello" class="item2 position-relative"><img src="img/agnello-al-curry.jpg" alt="Immagine dell'agnello al curry" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle">Agnello</p></a>
           <a href="menu.html?category=antipasti" class="item3 position-relative"><img src="img/samosa.jpg" alt="Immagine dei Samosa" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle">Antipasti</p></a>
-          <a href="menu.html?category=pane" class="item4 position-relative"><img src="img/pane-tandoori.jpg" alt="Immagine del pane tandoori" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle">Pane</p></a>
+          <a href="menu.html?category=pane" class="item4 position-relative"><img src="img/pane.jpg" alt="Immagine del pane tandoori" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle">Pane</p></a>
           <a href="menu.html?category=verdure" class="item5 position-relative"><img src="img/piatto-vegetariano.jpg" alt="Immagine di un piatto vegetariano" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle text-center">Verdure</p></a>
           <a href="menu.html?category=pollo" class="item6 position-relative"><img src="img/pollo-tandoori.jpg" alt="Immagine del pollo tandoori" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle text-center">Pollo</p></a>
           <a href="menu.html?category=pesce" class="item7 position-relative"><img src="img/pesce.jpg" alt="Immagine del pesce indiano" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle text-center">Pesce</p></a>
@@ -102,7 +125,7 @@
           <a href="menu.html?category=bevande" class="item10 position-relative"><img src="img/bevande.jpg" alt="Immagine delle bevande indiane" class="w-100 h-100 object-fit-cover"><p class="text-light fs-4 position-absolute top-50 start-50 translate-middle text-center">Bevande</p></a>
         </div>
       </div>
-    </div>
+    </section>
 
 
     <!-- banner chi siamo -->
@@ -138,7 +161,9 @@
         </div>
       </div>
     </footer>
+
     <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/piatti.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
