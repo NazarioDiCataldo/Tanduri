@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="menu">
       <header class="container-fluid py-0 px-md-0 bg-white position-sticky top-0 z-100 header">
           <div class="container px-0">
               <nav class="navbar navbar-expand-lg py-0">
@@ -37,10 +37,10 @@
                       <div class="offcanvas-body px-0">
                         <ul class="w-100 justify-content-center d-flex flex-column gap-6 px-0 mb-0">
                           <li class="nav-item fw-medium">
-                            <a class="nav-link active text-primary fs-2 text-center" aria-current="page" href="index.html">Home</a>
+                            <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="index.html">Home</a>
                           </li>
                           <li class="nav-item">
-                            <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="menu.html">Menù</a>
+                            <a class="nav-link text-primary fs-2 text-center active" aria-current="page" href="menu.html">Menù</a>
                           </li>
                           <li class="nav-item">
                             <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="preferiti.html">Preferiti</a>
@@ -71,19 +71,63 @@
                 </nav>
           </div>
       </header>
-      <section class="container-fluid px-md-0 bg-dark py-2 text-light top-bar w-100">
-        <div class="container px-0 d-none d-md-flex justify-content-between">
-          <div>
-            <p class="mb-0 text-extra-small">Lunedì - Domenica: 12:00 - 23:00</p>
-          </div>
-          <div>
-            <p class="mb-0 text-extra-small">Prenota: <i class="bi bi-telephone"></i> +39 339 674 4316</p>
-          </div>
+      
+
+      <section class="container-fluid px-0 filter pt-3 d-lg-none ">
+            <div class="row mx-0">
+                <div class="col-12 px-0">
+                    <div class="filter-container d-flex gap-3 overflow-x-scroll allFilters">
+                        <div class="text-extra-small text-center" data-filtro="offerte"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/sale-dark.svg"></button><span>Offerte</span></div>
+                        <div class="text-extra-small text-center" data-filtro="antipasti"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/samosa-dark.svg"></button><span>Antipasti</span></div>
+                        <div class="text-extra-small text-center" data-filtro="pesce"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/fish-dark.svg"></button><span>Pesce</span></div>
+                        <div class="text-extra-small text-center" data-filtro="pollo"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/chicken-dark.svg"></button><span>Pollo</span></div>
+                        <div class="text-extra-small text-center" data-filtro="verdure"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/vegetables-dark.svg"></button><span>Verdure</span></div>
+                        <div class="text-extra-small text-center" data-filtro="agnello"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/mutton-dark.svg"></button><span>Agnello</span></div>
+                        <div class="text-extra-small text-center" data-filtro="pane"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/bread-dark.svg"></button><span>Pane</span></div>
+                        <div class="text-extra-small text-center" data-filtro="riso"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/rice-dark.svg"></button><span>Riso</span></div>
+                        <div class="text-extra-small text-center" data-filtro="dolci"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/dessert-dark.svg"></button><span>Dolci</span></div>
+                        <div class="text-extra-small text-center" data-filtro="bevande"><button type="button" class="btn btn-outline-dark rounded-circle p-2 mb-1"><img src="img/coffee-dark.svg"></button><spa>Bevande</spa></div>
+                    </div>
+
+                </div>
+            </div>
+      </section>
+
+      <section class="container-fluid px-md-0 my-6 my-lg-6 menu">
+        <div class="container px-0">
+            <div class="row mx-0 justify-content-center">
+                <div class="col-2 ps-0 d-none d-lg-block">
+                    <aside class="position-sticky">
+                        <ul class="p-0 d-flex flex-column gap-2 allFilters">
+                            <li data-filtro="offerte" class=""><button type="button" class="btn btn-outline-dark"data-filtro="Offerte"><img src="img/sale-dark.svg"><span>Offerte</span></button></li>
+                            <!-- <li>Più scelti</li> -->
+                            <li data-filtro="antipasti"><button type="button" class="btn btn-outline-dark"><img src="img/samosa-dark.svg"><span>Antipasti</span></button></li>
+                            <li data-filtro="pesce"><button type="button" class="btn btn-outline-dark"><img src="img/fish-dark.svg"><span>Pesce</span></button></li>
+                            <li data-filtro="pollo"><button type="button" class="btn btn-outline-dark"><img src="img/chicken-dark.svg"><span>Pollo</span></button></li>
+                            <li data-filtro="verdure"><button type="button" class="btn btn-outline-dark"data-filtro="Verdure"><img src="img/vegetables-dark.svg"><span>Verdure</span></button></li>
+                            <!-- <li>Per tutti i gusti</li> -->
+                            <li data-filtro="agnello"><button type="button" class="btn btn-outline-dark"><img src="img/mutton-dark.svg"><span>Agnello</span></button></li>
+                            <li data-filtro="pane"><button type="button" class="btn btn-outline-dark"><img src="img/bread-dark.svg"><span>Pane</span></button></li>
+                            <li data-filtro="riso"><button type="button" class="btn btn-outline-dark"><img src="img/rice-dark.svg"><span>Riso</span></button></li>
+                            <li data-filtro="dolci"><button type="button" class="btn btn-outline-dark"><img src="img/dessert-dark.svg"><span>Dolci</span></button></li>
+                            <li data-filtro="bevande"><button type="button" class="btn btn-outline-dark"><img src="img/coffee-dark.svg"><span>Bevande</span></button></li>
+                        </ul>
+                    </aside>
+                </div>
+                <div class="col-10 col-lg-10 px-0 ps-lg-3">
+                    <div>
+                        <h1 class="fs-2 text-primary text-center">I nostri piatti</h1>
+                        <div class="menu-wrapper w-100">
+                    
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="marquee container px-0 d-flex d-md-none">
-          <p class="mb-0 text-extra-small text-center w-100">Lunedì - Domenica: 12:00 - 23:00</p>
-          <p class="mb-0 text-extra-small text-center w-100">Prenota: <i class="bi bi-telephone"></i> +39 339 674 4316</p>
-        </div>
+      </section>
+
+      <section class="modal-wrapper" tabindex="-1">
+        
       </section>
 
       <footer class="container-fluid px-md-0 py-3 bg-dark">
@@ -102,7 +146,7 @@
           </div>
         </div>
       </footer>
-  
+
       <script src="js/bootstrap.bundle.js"></script>
       <script src="js/piatti.js"></script>
       <script src="js/main.js"></script>

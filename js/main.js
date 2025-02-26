@@ -1,98 +1,23 @@
-function runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb) {
-   arrayPiattiThumb.forEach(elem => elem.classList.remove('active'));
-   arrayPiattiThumb[active].classList.add('active');
-   switch (true) {
-    case (window.innerWidth >= 1200):
-        leftTransform = -((width_item + (6.1 * 18)) * active);
-        break;
-    case (window.innerWidth >= 992):
-        leftTransform = -((width_item + (4.1 * 18)) * active);
-        break;
-    case (window.innerWidth >= 768):
-        leftTransform = -((width_item + (4.6 * 18)) * active);
-        break;
-    case (window.innerWidth >= 481):
-        leftTransform = -((width_item + (4.1 * 18)) * active);
-        break;
-    default:
-        leftTransform = -((width_item + (2.1 * 18)) * active);
-    }
-    foodSlider.style.transform = `translateX(${leftTransform}px)`;
-}
-
-function creaPiattoGrande(i) {
-    let divTag = document.createElement('div');
-    divTag.classList = 'slide';
-    divTag.setAttribute('draggable','false')
-
-    let imgDiv = document.createElement('div');
-    imgDiv.classList = 'imgDiv';
-    divTag.append(imgDiv);
-
-    let imgTag = document.createElement('img');
-    imgTag.src = piatti[i].foto;
-    imgTag.alt = piatti[i].nome;
-    imgDiv.append(imgTag);
-
-    let titleDiv = document.createElement('div');
-    titleDiv.style.display = 'flex';
-    titleDiv.style.gap = '0.5rem';
-    titleDiv.classList = 'titleDiv';
-    divTag.append(titleDiv);
-
-    let title = document.createElement('p');
-    title.classList = 'fs-4 text-primary text-center mb-0';
-    title.textContent = piatti[i].nome;
-    titleDiv.append(title);
-
-    let spicySvg = document.createElement('img');
-    spicySvg.src = 'img/spicy.svg';
-    spicySvg.classList = 'ratio-1x1'
-    piatti[i].piccante == 'si' ? titleDiv.append(spicySvg) : null;
-
-    pTag = document.createElement('p');
-    pTag.classList = 'fw-medium text-center text-extra-large mb-0';
-    pTag.textContent = piatti[i].prezzo;
-    divTag.append(pTag);
-
-    let btnTag = document.createElement('button')
-    btnTag.type = 'button';
-    btnTag.classList = 'btn btn-link bi bi-plus';
-    btnTag.textContent = `Aggiungi all'ordine`;
-    divTag.append(btnTag);
-
-    return divTag;
-}
-
-function creaPiattoPiccolo(i) {
-    let divTag = document.createElement('div');
-    divTag.setAttribute('data-index', (i / 4));
-    divTag.classList = i == 0 ? 'control active' : 'control';
-
-    let imgTag = document.createElement('img');
-    imgTag.src = piatti[i].foto;
-    imgTag.alt = piatti[i].nome;
-    divTag.append(imgTag);
-
-    return divTag;
-}
-
-function main() {
+function createMarquee() {
     /* Testo per la topbar da mobile */
     const marqueDiv = document.querySelector('.top-bar .marquee');
     let index = 0;
-
+    
     setInterval(() => {
         index = (index + 1) % marqueDiv.children.length;
         marqueDiv.style.transform = `translateX(-${(index * 100)/2}%)`;
     }, 2500)
-
+    
     /*Header che si toglie e ricompare con lo scroll*/
     let lastScroll = window.scrollY;
     const headerDiv = document.querySelector('.header');
+}
 
+function headerTransform(height) {
+    let lastScroll = 0;
+    const headerDiv = document.querySelector('.header');
     window.addEventListener('scroll', () => {
-        if(window.scrollY > window.innerHeight) {
+        if(window.scrollY > height) {
             if(window.scrollY > lastScroll) {
                 headerDiv.style.transform = 'translateY(-100%)';
             } else {
@@ -101,27 +26,261 @@ function main() {
         }
         lastScroll = window.scrollY;
     });
+}
 
+function allergeniModal(i) {
+    let checkList = '';
+
+            i.allergeni.forEach(p => {
+                checkList += `<div class="d-flex justify-content-between gap-2 align-items-center">
+                                <img src='${p.icona}' alt='${p.nome}' class='icona'>
+                                <div class='d-flex gap-1 flex-column'>
+                                    <p class='mb-0 fw-medium'>${p.nome}</p>
+                                    <p class='mb-0 text-small'>${p.descrizione}</p>
+                                </div>
+                            </div>`;
+            });
+            return `
+            
+            <div class="modal fade" id="Allergeni${i.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="Allergeni${i.id}">
+                <div class="modal-dialog rounded-3 ">
+                    <div class="modal-content rounded-3">
+                        <div class="modal-header border-0">
+                            <p class="mb-0 text-primary fs-5">Allergeni</p>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body d-flex flex-column gap-3">
+                            ${i.allergeni.length > 0 ? `${checkList}` : `<div></div>`}
+                        </div>
+                        <div class="modal-footer border-0 bg-secondary d-flex gap-3">
+                            <button type="button" class="btn btn-primary flex-grow-1" data-bs-target="#Modal${i.id}" data-bs-toggle="modal">
+                                Torna all'ordine
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            `;
+}
+
+function foodModal(i, favorite = false) {
+    let checkList = '';
+
+    i.allergeni.forEach(p => {
+        checkList += `<div class="check-div d-flex justify-content-between">
+                        <label for="${p.nome + i.id}">${p.nome}</label>
+                        <input type="checkbox" value="" id="${p.nome + i.id}">
+                    </div>`;
+    });
+
+    return `
+    <div class="modal fade" id="Modal${i.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="Modal${this.id}">
+        <div class="modal-dialog rounded-3 modal-dialog-scrollable">
+        <form method="get" action="#" class="modal-content rounded-3">
+            <div class="modal-header border-0">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex flex-column gap-3">
+                <div class="w-100">
+                    <img src="${i.foto}" class="object-fit-cover w-100" alt="${i.nome}">
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <p class="fs-4 text-primary mb-0 pt-1">${i.nome}</p>
+                    <p class="text-extra-large text-black fw-medium mb-0">${i.prezzo}</p>
+                </div>
+                <div>
+                    <p class="mb-0">${i.ingredienti}</p>
+                </div>
+                ${i.allergeni.length > 0 ? `<div class="allergeni-check d-flex flex-column gap-3">` : `<div class="allergeni-check d-flex flex-column">`}
+                    ${i.allergeni.length > 0 ? `<p class="fs-5 text-primary mb-0">Rimuovi allergeni</p>` : `<div></div>`}
+                    ${i.allergeni.length > 0 
+                        ? `<button type='button' class="btn btn-link px-0 border-0 text-extra-small" data-bs-target="#Allergeni${i.id}" data-bs-toggle="modal">Visualizza informazioni sugli allergeni</button>` 
+                        : `<div></div>`}
+                    ${i.allergeni.length > 0 ? `${checkList}` : `<div></div>`}
+                </div>
+            </div>
+            <div class="modal-footer border-0 bg-secondary d-flex flex-column gap-3">
+                <div class="range-quantity d-flex gap-3 align-items-center">
+                    <button type='button' class="btn btn-outline-primary rounded-circle btn-minus" disabled><i class="bi bi-dash-lg"></i></button>
+                    <span class="text-large fw-medium display">1</span>
+                    <button type='button' class="btn btn-outline-primary rounded-circle btn-plus"><i class="bi bi-plus-lg"></i></button>
+                </div>
+            <div class="d-flex gap-3 m-0 justify-content-between w-100 flex-wrap flex-md-nowrap">
+                ${!favorite 
+                ? `<button type="button" class="btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0">Salva nei preferiti<i class="bi bi-heart"></i></button>` 
+                : `<button type="button" class="btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0">Rimuovi dai preferiti<i class="bi bi-heart-fill"></i></button>`}
+                <button type="submit" class="btn btn-primary flex-grow-1 order-0 order-md-1" data-bs-dismiss="modal">Aggiungi all'ordine ${i.prezzo}</button>
+            </div>
+            </d>
+        </div>
+    </div>
+  </div>
+    `;
+}
+
+function quantifier() {
+    const btnMinus = document.querySelectorAll('.range-quantity .btn-minus');
+    const btnPlus = document.querySelectorAll('.range-quantity .btn-plus');
+    const display = document.querySelectorAll('.range-quantity .display');
+    const allClose = document.querySelectorAll('.modal .btn-close');
+    
+    
+    btnPlus.forEach((btn, i) => btn.addEventListener('click', () => {
+        display[i].textContent = parseInt(display[i].textContent) + 1;
+        if(display[i].textContent === '1') {
+            btnMinus[i].setAttribute('disabled', '');    
+        } else {
+            btnMinus[i].removeAttribute('disabled');
+        }
+    }));
+
+    btnMinus.forEach((btn, i) => btn.addEventListener('click', () => {
+        display[i].textContent = parseInt(display[i].textContent) - 1;
+        if(display[i].textContent === '20') {
+            btnPlus[i].setAttribute('disabled', '');    
+        } else {
+            btnPlus[i].removeAttribute('disabled');
+        }
+    }));
+
+    allClose.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            display.forEach((el, i) => {
+                el.textContent = '1';
+                btnMinus[i].setAttribute('disabled', '');
+                btnPlus[i].removeAttribute('disabled');
+            });
+        });
+    });
+}
+
+function runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb) {
+    arrayPiattiThumb.forEach(elem => elem.classList.remove('active'));
+    arrayPiattiThumb[active].classList.add('active');
+    switch (true) {
+     case (window.innerWidth >= 1200):
+         leftTransform = -((width_item + (6.1 * 18)) * active);
+         break;
+     case (window.innerWidth >= 992):
+         leftTransform = -((width_item + (4.1 * 18)) * active);
+         break;
+     case (window.innerWidth >= 768):
+         leftTransform = -((width_item + (4.6 * 18)) * active);
+         break;
+     case (window.innerWidth >= 481):
+         leftTransform = -((width_item + (4.1 * 18)) * active);
+         break;
+     default:
+         leftTransform = -((width_item + (2.1 * 18)) * active);
+     }
+     foodSlider.style.transform = `translateX(${leftTransform}px)`;
+ }
+ 
+ function creaPiattoGrande(arrayPiatti, i) {
+     let divTag = document.createElement('div');
+     divTag.classList = 'slide';
+     divTag.setAttribute('draggable','false')
+ 
+     let imgDiv = document.createElement('div');
+     imgDiv.classList = 'imgDiv';
+     divTag.append(imgDiv);
+ 
+     let imgTag = document.createElement('img');
+     imgTag.src = arrayPiatti[i].foto;
+     imgTag.alt = arrayPiatti[i].nome;
+     imgDiv.append(imgTag);
+ 
+     let titleDiv = document.createElement('div');
+     titleDiv.style.display = 'flex';
+     titleDiv.style.gap = '0.5rem';
+     titleDiv.classList = 'titleDiv';
+     divTag.append(titleDiv);
+ 
+     let title = document.createElement('p');
+     title.classList = 'fs-4 text-primary text-center mb-0';
+     title.textContent = arrayPiatti[i].nome;
+     titleDiv.append(title);
+ 
+     let spicySvg = document.createElement('img');
+     spicySvg.src = arrayPiatti[i].piccante;
+     spicySvg.classList = 'ratio-1x1';
+     titleDiv.append(spicySvg);
+ 
+     pTag = document.createElement('p');
+     pTag.classList = 'fw-medium text-center text-extra-large mb-0';
+     pTag.textContent = arrayPiatti[i].prezzo;
+     divTag.append(pTag);
+ 
+     let btnTag = document.createElement('button')
+     btnTag.type = 'button';
+     btnTag.classList = 'btn btn-link bi bi-plus';
+     btnTag.textContent = `Aggiungi all'ordine`;
+     btnTag.setAttribute('data-bs-toggle','modal');
+     btnTag.setAttribute('data-bs-target',`#Modal${arrayPiatti[i].id}`);
+     divTag.append(btnTag);
+ 
+     return divTag;
+ }
+ 
+ function creaPiattoPiccolo(arrayPiatti,i) {
+     let divTag = document.createElement('div');
+     divTag.setAttribute('data-index', (i / 4));
+     divTag.classList = i == 0 ? 'control active' : 'control';
+ 
+     let imgTag = document.createElement('img');
+     imgTag.src = arrayPiatti[i].foto;
+     imgTag.alt = arrayPiatti[i].nome;
+     divTag.append(imgTag);
+ 
+     return divTag;
+ }
+
+function heroFoodSlider(arrayPiatti, homeModalWrapper) {
     /* Creare lo slider con i piatti più amati da mettere nella hero */
     const foodSlider = document.querySelector('.hero .wrapper .food-slider');
     const foodControls = document.querySelector('.hero .wrapper .food-controls');
-
+    
     /*Ci creaimo dinamicamente i piatti*/
     for(let i = 0; i < 13; i = i + 4) {
-        foodSlider.append(creaPiattoGrande(i));
-        foodControls.append(creaPiattoPiccolo(i));
-    }
+        foodSlider.append(creaPiattoGrande(arrayPiatti, i));
+        foodControls.append(creaPiattoPiccolo(arrayPiatti, i));
+        let modale = document.createElement('div');
+        homeModalWrapper.appendChild(modale);
+        modale.innerHTML = foodModal(arrayPiatti[i], false);
 
+        modale.children[0].addEventListener('shown.bs.modal', () => {
+            modale.children[0].removeAttribute('inert');
+        });
+
+
+        modale.children[0].addEventListener('hidden.bs.modal', () => {
+            modale.children[0].setAttribute('inert','');
+        });
+
+        modale = document.createElement('div');
+        homeModalWrapper.appendChild(modale);
+        modale.innerHTML = allergeniModal(arrayPiatti[i]);
+
+        modale.children[0].addEventListener('shown.bs.modal', () => {
+            modale.children[0].removeAttribute('inert');
+        });
+
+
+        modale.children[0].addEventListener('hidden.bs.modal', () => {
+            modale.children[0].setAttribute('inert','');
+        });
+    }
+    
     /*Slider piatti*/
     const slider = document.querySelector('.slider-wrapper');
     const prev = document.querySelector('#prev');
     const next = document.querySelector('#next');
-    const arrayPiatti = document.querySelectorAll('.slider-wrapper .slide');
+    const arrayPiattiSlide = document.querySelectorAll('.slider-wrapper .slide');
     const arrayPiattiThumb = document.querySelectorAll('.slider-wrapper .control');
     const count = arrayPiatti.length;
     let active = 0;
     let leftTransform = 0;
-    let width_item = arrayPiatti[active].offsetWidth;
+    let width_item = arrayPiattiSlide[active].offsetWidth;
     
     next.onclick = () => {
         active = active >= count - 1 ? 0 : active + 1;
@@ -132,13 +291,173 @@ function main() {
         active = active <= 0 ? count - 1 : active - 1;
         runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb);
     }
-
+    
     arrayPiattiThumb.forEach(elem => {
         elem.addEventListener('click', () => {
             active = parseInt(elem.getAttribute('data-index'));
             runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb);
         }) 
     });
+}
+
+
+function creaCard(id, nome, ingredienti, foto, prezzo, piccante, allergeni, categoria, favorite = false) {
+    return {
+        id,
+        nome,
+        ingredienti,
+        foto,
+        prezzo,
+        piccante,
+        allergeni,
+        categoria,
+        favorite,
+        ritornaCard: function() {
+            return  `
+                <div class="bg-secondary-subtle position-relative mycard" data-categoria=${this.categoria}>
+                                <div class="img-container">
+                                    <img src="${this.foto}" class="w-100" alt="${this.nome}">
+                                </div>
+                                <div class="body-card gap-3 d-flex flex-column">
+                                    <div class="title-card d-flex align-items-center gap-1">
+                                        <p class="fs-5 text-primary mb-0">${this.nome}</p>
+                                        ${this.piccante ? `<img src="${this.piccante}" alt="Immagine del peperoncino">` : ''}
+                                    </div>
+                                        ${this.ingredienti.length > 20 ? `<div class="text-card overtext">` :  `<div class="text-card">`}
+                                        <p class="position-relative">${this.ingredienti}</p>
+                                        <p class="text-large fw-medium text-black mb-0">${this.prezzo}</p>
+                                    </div>
+                                    <div class="cta-card d-flex gap-3">
+                                    ${this.allergeni.length === 0 
+                                        ? `<button type='button' class="btn btn-outline-primary flex-grow-1" disabled>Allergeni</button>` 
+                                        : `<button type='button' class="btn btn-outline-primary flex-grow-1" data-bs-toggle="modal" data-bs-target="#Allergeni${this.id}">Allergeni</button>`}
+                                        <button type='button' class="btn btn-primary flex-grow-1" data-bs-toggle="modal" data-bs-target="#Modal${this.id}">Aggiungi</button>
+                                    </div>
+                                </div>
+                            </div>
+            `;
+        },
+        creaModal: function() { return foodModal(this, this.favorite)},
+        modalAllergeni: function() { return allergeniModal(this)},
+    }
+}
+
+function generaCard(arrayPiatti, menuWrapper,modalWrapper) {
+
+        arrayPiatti
+        .forEach(piatto => {
+            let placerholder = document.createElement('div');
+            placerholder.classList = 'myCardContainer';
+            let modale = document.createElement('div');
+            let alle = document.createElement('div');
+            menuWrapper.appendChild(placerholder);
+            modalWrapper.appendChild(alle);
+            modalWrapper.appendChild(modale);
+            
+            placerholder.innerHTML = piatto.ritornaCard();
+            alle.innerHTML = piatto.modalAllergeni();
+            modale.innerHTML = piatto.creaModal();
+            let mod = modale.querySelector('.modal');
+            let al = alle.querySelector('.modal');
+            let btn = mod.querySelectorAll("button[type='button']");
+
+            mod.addEventListener('shown.bs.modal', () => {
+                mod.removeAttribute('inert');
+            });
+
+            al.addEventListener('shown.bs.modal', () => {
+                al.removeAttribute('inert');
+            });
+
+
+            mod.addEventListener('hidden.bs.modal', () => {
+                mod.setAttribute('inert','');
+            });
+
+            al.addEventListener('hidden.bs.modal', () => {
+                al.setAttribute('inert','');
+            });
+
+        });
+}
+
+function filtraCard(categoria) {
+    let allCards = document.querySelectorAll('.myCardContainer');
+    let allFilters = document.querySelectorAll('.allFilters > *');
+
+    categoria = categoria == '' ? 'tutte' : categoria;
+    allFilters.forEach(filter => {
+        if(filter.getAttribute('data-filtro') === categoria) {
+            filter.classList.add('filtrando');
+        }
+        
+    })
+    if(categoria == 'tutte') {
+        allCards.forEach(card => card.classList.remove('d-none'));
+    } else {
+        allCards.forEach(card => {
+            card.classList.remove('d-none')
+            if(card.children[0].getAttribute('data-categoria') != categoria) {
+                card.classList.add('d-none');
+            }
+        });
+    }
+};
+
+function eventoFiltro() {
+
+    let allFilters = document.querySelectorAll('.allFilters > *');
+    allFilters.forEach(elem => 
+        {
+            elem.addEventListener('click', () => { 
+                if(elem.classList.contains('filtrando')) {
+                    filtraCard('tutte')
+                    elem.classList.remove('filtrando');
+                } else {
+                    filtraCard(elem.getAttribute('data-filtro').split('-').pop())
+                    elem.classList.add('filtrando');
+                    allFilters.forEach(btn => {
+                        if(btn.getAttribute('data-filtro') !== elem.getAttribute('data-filtro')) {
+                            console.log(btn.getAttribute('data-filtro'), elem.getAttribute('data-filtro'));
+                            btn.classList.remove('filtrando');
+                        } else {
+                            btn.classList.add('filtrando');
+                        }
+                    });
+                }
+            })
+        });
+}
+
+function main() {
+    let pointer =  document.body.id;
+    const homeModalWrapper = document.querySelector('#home .modal-wrapper');
+    const menuWrapper = document.querySelector('#menu .menu-wrapper');
+    const modalWrapper = document.querySelector('#menu .modal-wrapper');
+    let urlCategoria = window.location.search.split('category=').pop() || '';
+    let arrayPiatti = piatti
+        .map(piatto => creaCard(piatto.id, piatto.nome, piatto.ingredienti, piatto.foto, piatto.prezzo, piatto.piccante, piatto.allergeni, piatto.categoria));
+    
+    switch (pointer) {
+        case 'home': 
+            createMarquee();
+            headerTransform(window.innerHeight);
+            heroFoodSlider(arrayPiatti, homeModalWrapper);
+            quantifier();
+            break;
+        
+        case 'menu': 
+            /* createMarquee(); */
+            headerTransform(50);
+            generaCard(arrayPiatti,menuWrapper,modalWrapper);
+            filtraCard(urlCategoria);
+            eventoFiltro();
+            quantifier();
+            break;
+    
+        default:
+            break;
+    }
 
 }
 
