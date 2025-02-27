@@ -28,6 +28,76 @@ function headerTransform(height) {
     });
 }
 
+function wishlist() {
+    return {
+        dishes: JSON.parse(localStorage.getItem('FAVORITES')) || [],
+        addDish: function(dish) {
+            this.dishes.push(dish);
+        },
+        removeDish: function(dish) {
+            if(this.dishes.length > 0) {
+                this.dishes = this.dishes.filter(elem => elem.id != dish.id);
+            }
+        },
+        isFavorite: function(dish) {
+            return this.dishes.some(elem => elem.id === dish.id);
+        },
+        displayDish: function() {
+            let container = document.querySelector('#preferiti .favorite-container');
+            let fav = JSON.parse(localStorage.getItem('FAVORITES')) || [];
+            console.log(fav);
+
+            if(fav.length === 0) {
+                container.innerHTML =  `<div class='d-flex flex-column gap-3'>
+                    <p class='text-large mb-0'>Nessun piatto salvato</p>
+                    <a href='menu.html' class=''>Consulta il nostro menù</a>
+                </div>`
+            } else {
+                fav
+                .map(elem => creaCard(elem.id, elem.nome, elem.ingredienti, elem.foto, elem.prezzo, elem.piccante, elem.allergeni, elem.categoria, true))
+                .forEach(card => {
+                    let divTag = document.createElement('div');
+                    divTag.classList = 'myCardContainer';
+                    container.append(divTag);
+
+                    divTag.innerHTML = card.ritornaCard()})
+            }
+        }
+    };
+}
+
+function addFavorite(myWishlist, arrayPiatti) {
+    const btnFavorite = document.querySelectorAll('.modal .favorite-btn');
+
+    btnFavorite.forEach((elem, i) => {
+        elem.addEventListener('click', () => {
+            if(elem.children[0].classList.contains('bi-heart')) {
+                elem.innerHTML = `Rimuovi dai preferiti <i class="bi bi-heart-fill"></i>`;
+                arrayPiatti
+                .map(dish => {
+                    if(dish.id == i + 1) {
+                        arrayPiatti[i].favorite = true;
+                        myWishlist.addDish(dish);
+                        localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
+                    }
+                });
+            } else {
+                elem.innerHTML = `Salva nei preferiti <i class="bi bi-heart"></i>`;
+                arrayPiatti
+                .map(dish => {
+                    if(dish.id == i + 1) {
+                        arrayPiatti[i].favorite = false;
+                        myWishlist.removeDish(dish);
+                        console.log(myWishlist)
+                        localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
+                    }
+                });
+            }
+        });
+    });
+
+}
+
 function allergeniModal(i) {
     let checkList = '';
 
@@ -63,7 +133,7 @@ function allergeniModal(i) {
             `;
 }
 
-function foodModal(i, favorite = false) {
+function foodModal(i) {
     let checkList = '';
 
     i.allergeni.forEach(p => {
@@ -94,7 +164,7 @@ function foodModal(i, favorite = false) {
                 ${i.allergeni.length > 0 ? `<div class="allergeni-check d-flex flex-column gap-3">` : `<div class="allergeni-check d-flex flex-column">`}
                     ${i.allergeni.length > 0 ? `<p class="fs-5 text-primary mb-0">Rimuovi allergeni</p>` : `<div></div>`}
                     ${i.allergeni.length > 0 
-                        ? `<button type='button' class="btn btn-link px-0 border-0 text-extra-small" data-bs-target="#Allergeni${i.id}" data-bs-toggle="modal">Visualizza informazioni sugli allergeni</button>` 
+                        ? `<button type='button' class="btn btn-link px-0 border-0 text-extra-small" data-bs-target="#Allergeni${i.id}" data-bs-toggle="modal">Visualizza allergeni</button>` 
                         : `<div></div>`}
                     ${i.allergeni.length > 0 ? `${checkList}` : `<div></div>`}
                 </div>
@@ -106,10 +176,10 @@ function foodModal(i, favorite = false) {
                     <button type='button' class="btn btn-outline-primary rounded-circle btn-plus"><i class="bi bi-plus-lg"></i></button>
                 </div>
             <div class="d-flex gap-3 m-0 justify-content-between w-100 flex-wrap flex-md-nowrap">
-                ${!favorite 
-                ? `<button type="button" class="btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0">Salva nei preferiti<i class="bi bi-heart"></i></button>` 
-                : `<button type="button" class="btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0">Rimuovi dai preferiti<i class="bi bi-heart-fill"></i></button>`}
-                <button type="submit" class="btn btn-primary flex-grow-1 order-0 order-md-1" data-bs-dismiss="modal">Aggiungi all'ordine ${i.prezzo}</button>
+                ${!i.favorite 
+                ? `<button type="button" class="favorite-btn btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0">Salva nei preferiti<i class="bi bi-heart"></i></button>` 
+                : `<button type="button" class="favorite-btn btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0">Rimuovi dai preferiti<i class="bi bi-heart-fill"></i></button>`}
+                <button type="submit" class="btn btn-primary flex-grow-1 order-0 order-md-1" data-bs-dismiss="modal">Aggiungi all'ordine <span>${i.prezzo}</span></button>
             </div>
             </d>
         </div>
@@ -122,26 +192,51 @@ function quantifier() {
     const btnMinus = document.querySelectorAll('.range-quantity .btn-minus');
     const btnPlus = document.querySelectorAll('.range-quantity .btn-plus');
     const display = document.querySelectorAll('.range-quantity .display');
+    const btnPrimary = document.querySelectorAll(".modal button[type='submit'] span");
     const allClose = document.querySelectorAll('.modal .btn-close');
     
+    btnPlus.forEach((btn, i) => {
+        const basePrice = parseFloat(btnPrimary[i].textContent.split(' ').shift()); // Valore fisso
     
-    btnPlus.forEach((btn, i) => btn.addEventListener('click', () => {
-        display[i].textContent = parseInt(display[i].textContent) + 1;
-        if(display[i].textContent === '1') {
-            btnMinus[i].setAttribute('disabled', '');    
-        } else {
-            btnMinus[i].removeAttribute('disabled');
-        }
-    }));
-
-    btnMinus.forEach((btn, i) => btn.addEventListener('click', () => {
-        display[i].textContent = parseInt(display[i].textContent) - 1;
-        if(display[i].textContent === '20') {
-            btnPlus[i].setAttribute('disabled', '');    
-        } else {
-            btnPlus[i].removeAttribute('disabled');
-        }
-    }));
+        btn.addEventListener('click', () => {
+            let currentValue = parseInt(display[i].textContent);
+    
+            if (currentValue < 20) {  
+                currentValue++;
+                display[i].textContent = currentValue;
+    
+                btnPrimary[i].textContent = `${(basePrice * currentValue).toFixed(2)} €`;
+    
+                btnMinus[i].removeAttribute('disabled'); // Riattiva il pulsante "-"
+    
+                if (currentValue === 20) {
+                    btn.setAttribute('disabled', '');  // Disabilita "+" a 20
+                }
+            }
+        });
+    });
+    
+    btnMinus.forEach((btn, i) => {
+        const basePrice = parseFloat(btnPrimary[i].textContent.split(' ').shift()); // Valore fisso
+    
+        btn.addEventListener('click', () => {
+            let currentValue = parseInt(display[i].textContent);
+    
+            if (currentValue > 1) { 
+                currentValue--;
+                display[i].textContent = currentValue;
+    
+                btnPrimary[i].textContent = `${(basePrice * currentValue).toFixed(2)} €`;
+    
+                btnPlus[i].removeAttribute('disabled'); // Riattiva "+"
+    
+                if (currentValue === 1) {
+                    btn.setAttribute('disabled', '');  // Disabilita "-" a 1
+                }
+            }
+        });
+    });
+    
 
     allClose.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -156,22 +251,23 @@ function quantifier() {
 
 function runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb) {
     arrayPiattiThumb.forEach(elem => elem.classList.remove('active'));
+    /* console.log(active); */
     arrayPiattiThumb[active].classList.add('active');
     switch (true) {
      case (window.innerWidth >= 1200):
-         leftTransform = -((width_item + (6.1 * 18)) * active);
+         leftTransform = -((width_item + (6 * 18)) * active);
          break;
      case (window.innerWidth >= 992):
-         leftTransform = -((width_item + (4.1 * 18)) * active);
+         leftTransform = -((width_item + (4 * 18)) * active);
          break;
      case (window.innerWidth >= 768):
-         leftTransform = -((width_item + (4.6 * 18)) * active);
+         leftTransform = -((width_item + (4.5 * 18)) * active);
          break;
      case (window.innerWidth >= 481):
-         leftTransform = -((width_item + (4.1 * 18)) * active);
+         leftTransform = -((width_item + (4 * 18)) * active);
          break;
      default:
-         leftTransform = -((width_item + (2.1 * 18)) * active);
+         leftTransform = -((width_item + (2 * 18)) * active);
      }
      foodSlider.style.transform = `translateX(${leftTransform}px)`;
  }
@@ -246,7 +342,7 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
         foodControls.append(creaPiattoPiccolo(arrayPiatti, i));
         let modale = document.createElement('div');
         homeModalWrapper.appendChild(modale);
-        modale.innerHTML = foodModal(arrayPiatti[i], false);
+        modale.innerHTML = foodModal(arrayPiatti[i]);
 
         modale.children[0].addEventListener('shown.bs.modal', () => {
             modale.children[0].removeAttribute('inert');
@@ -263,11 +359,13 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
 
         modale.children[0].addEventListener('shown.bs.modal', () => {
             modale.children[0].removeAttribute('inert');
+            modale.children[0].removeAttribute('aria-hidden');
         });
 
 
         modale.children[0].addEventListener('hidden.bs.modal', () => {
             modale.children[0].setAttribute('inert','');
+            modale.children[0].removeAttribute('aria-hidden');
         });
     }
     
@@ -277,7 +375,7 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
     const next = document.querySelector('#next');
     const arrayPiattiSlide = document.querySelectorAll('.slider-wrapper .slide');
     const arrayPiattiThumb = document.querySelectorAll('.slider-wrapper .control');
-    const count = arrayPiatti.length;
+    const count = arrayPiattiSlide.length;
     let active = 0;
     let leftTransform = 0;
     let width_item = arrayPiattiSlide[active].offsetWidth;
@@ -300,8 +398,7 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
     });
 }
 
-
-function creaCard(id, nome, ingredienti, foto, prezzo, piccante, allergeni, categoria, favorite = false) {
+function creaCard(id, nome, ingredienti, foto, prezzo, piccante, allergeni, categoria, favorite) {
     return {
         id,
         nome,
@@ -342,7 +439,7 @@ function creaCard(id, nome, ingredienti, foto, prezzo, piccante, allergeni, cate
     }
 }
 
-function generaCard(arrayPiatti, menuWrapper,modalWrapper) {
+function generaCard(arrayPiatti, menuWrapper, modalWrapper) {
 
         arrayPiatti
         .forEach(piatto => {
@@ -353,29 +450,29 @@ function generaCard(arrayPiatti, menuWrapper,modalWrapper) {
             menuWrapper.appendChild(placerholder);
             modalWrapper.appendChild(alle);
             modalWrapper.appendChild(modale);
-            
+
             placerholder.innerHTML = piatto.ritornaCard();
             alle.innerHTML = piatto.modalAllergeni();
             modale.innerHTML = piatto.creaModal();
-            let mod = modale.querySelector('.modal');
-            let al = alle.querySelector('.modal');
-            let btn = mod.querySelectorAll("button[type='button']");
 
-            mod.addEventListener('shown.bs.modal', () => {
-                mod.removeAttribute('inert');
+            modale.children[0].addEventListener('shown.bs.modal', () => {
+                modale.children[0].removeAttribute('inert');
+                modale.children[0].removeAttribute('aria-hidden');
             });
 
-            al.addEventListener('shown.bs.modal', () => {
-                al.removeAttribute('inert');
+            alle.children[0].addEventListener('shown.bs.modal', () => {
+                alle.children[0].removeAttribute('inert');
+                alle.children[0].removeAttribute('aria-hidden');
             });
 
-
-            mod.addEventListener('hidden.bs.modal', () => {
-                mod.setAttribute('inert','');
+            modale.children[0].addEventListener('hidden.bs.modal', () => {
+                modale.children[0].setAttribute('inert','');
+                modale.children[0].removeAttribute('aria-hidden');
             });
 
-            al.addEventListener('hidden.bs.modal', () => {
-                al.setAttribute('inert','');
+            alle.children[0].addEventListener('hidden.bs.modal', () => {
+                alle.children[0].setAttribute('inert','');
+                alle.children[0].removeAttribute('aria-hidden');
             });
 
         });
@@ -435,15 +532,23 @@ function main() {
     const menuWrapper = document.querySelector('#menu .menu-wrapper');
     const modalWrapper = document.querySelector('#menu .modal-wrapper');
     let urlCategoria = window.location.search.split('category=').pop() || '';
-    let arrayPiatti = piatti
-        .map(piatto => creaCard(piatto.id, piatto.nome, piatto.ingredienti, piatto.foto, piatto.prezzo, piatto.piccante, piatto.allergeni, piatto.categoria));
     
+    let myWishlist = wishlist();
+    
+    let arrayPiatti = piatti
+        .map(piatto => {
+            return creaCard(piatto.id, piatto.nome, piatto.ingredienti, piatto.foto, piatto.prezzo, piatto.piccante, piatto.allergeni, piatto.categoria, myWishlist.isFavorite(piatto))
+        });
+
+    
+
     switch (pointer) {
         case 'home': 
             createMarquee();
             headerTransform(window.innerHeight);
             heroFoodSlider(arrayPiatti, homeModalWrapper);
             quantifier();
+            addFavorite(myWishlist, arrayPiatti);
             break;
         
         case 'menu': 
@@ -453,8 +558,14 @@ function main() {
             filtraCard(urlCategoria);
             eventoFiltro();
             quantifier();
+            addFavorite(myWishlist, arrayPiatti);
             break;
-    
+
+        case 'preferiti': 
+            headerTransform(50);
+            myWishlist.displayDish();
+            break;
+
         default:
             break;
     }

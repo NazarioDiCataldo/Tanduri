@@ -836,6 +836,12 @@ li {
     width: max-content !important;
 }
 
+.favorite-wrapper {
+    h1 {
+        margin-bottom: 6.25rem;
+    }
+}
+
 footer .container div:last-child {
     width: 100%;
 }
