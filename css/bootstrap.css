@@ -5620,6 +5620,13 @@ textarea.form-control-lg {
   word-wrap: break-word;
 }
 
+@media screen and (min-width:481px) {
+  .toast-body {
+    word-break: keep-all !important;
+    white-space: nowrap;
+  }
+}
+
 .modal {
   --bs-modal-zindex: 1055;
   --bs-modal-width: 32rem;

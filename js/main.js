@@ -35,63 +35,141 @@ function wishlist() {
             this.dishes.push(dish);
         },
         removeDish: function(dish) {
-            if(this.dishes.length > 0) {
-                this.dishes = this.dishes.filter(elem => elem.id != dish.id);
-            }
+            this.dishes = this.dishes.filter(elem => elem.id != dish.id);
         },
         isFavorite: function(dish) {
             return this.dishes.some(elem => elem.id === dish.id);
         },
         displayDish: function() {
+            let count = document.querySelector('#preferiti .count');
             let container = document.querySelector('#preferiti .favorite-container');
             let fav = JSON.parse(localStorage.getItem('FAVORITES')) || [];
-            console.log(fav);
 
             if(fav.length === 0) {
-                container.innerHTML =  `<div class='d-flex flex-column gap-3'>
-                    <p class='text-large mb-0'>Nessun piatto salvato</p>
-                    <a href='menu.html' class=''>Consulta il nostro menù</a>
-                </div>`
+                count.innerHTML =  `<div class='d-flex flex-column gap-3'>
+                    <p class='text-large mb-0 text-center text-lg-start'>Nessun piatto salvato</p>
+                    <a href='menu.html' class='text-center text-lg-start'>Consulta il nostro menù</a>
+                </div>`;
             } else {
+                count.innerHTML = `<div class='d-flex gap-3 justify-content-between'>
+                    <p class='mb-0'>Piatti salvati: <span class='fw-semibold'>${fav.length}</span></p>
+                    <button class='btn btn-link remove-fav'>Rimuovi tutto</button>
+                </div>`;
+                const sectionModal = document.querySelector('#preferiti .modal-wrapper') || null;
+
                 fav
                 .map(elem => creaCard(elem.id, elem.nome, elem.ingredienti, elem.foto, elem.prezzo, elem.piccante, elem.allergeni, elem.categoria, true))
-                .forEach(card => {
+                .forEach(card => {                    
                     let divTag = document.createElement('div');
                     divTag.classList = 'myCardContainer';
                     container.append(divTag);
+                    divTag.innerHTML = card.ritornaCard();
 
-                    divTag.innerHTML = card.ritornaCard()})
+                    if(sectionModal != null) {
+                        let modale = document.createElement('div');
+                        sectionModal.appendChild(modale);
+                        modale.innerHTML = foodModal(card);
+    
+                        modale.children[0].addEventListener('shown.bs.modal', () => {
+                            modale.children[0].removeAttribute('inert');
+                            modale.children[0].removeAttribute('aria-hidden');
+                        });
+    
+    
+                        modale.children[0].addEventListener('hidden.bs.modal', () => {
+                            modale.children[0].setAttribute('inert','');
+                            modale.children[0].removeAttribute('aria-hidden');
+                        });
+    
+                        modale = document.createElement('div');
+                        sectionModal.appendChild(modale);
+                        modale.innerHTML = allergeniModal(card);
+    
+                        modale.children[0].addEventListener('shown.bs.modal', () => {
+                            modale.children[0].removeAttribute('inert');
+                            modale.children[0].removeAttribute('aria-hidden');
+                        });
+    
+    
+                        modale.children[0].addEventListener('hidden.bs.modal', () => {
+                            modale.children[0].setAttribute('inert','');
+                            modale.children[0].removeAttribute('aria-hidden');
+                        });
+                    }
+                    });
             }
         }
     };
 }
 
+function emptyWishlist(myWishlist){
+    const removeFav = document.querySelector('.remove-fav');
+    removeFav.addEventListener('click', () => {
+        myWishlist.dishes = [];
+        localStorage.setItem('FAVORITES',JSON.stringify(myWishlist.dishes))
+        document.querySelector('#preferiti .count').innerHTML = '';
+        document.querySelector('#preferiti .favorite-container').innerHTML = '';
+        myWishlist.displayDish();
+    }) ;
+}
+
+function modifyToast(dish, btnId) {
+    let toast = document.querySelector('.toast');
+
+    if (!toast) {
+        console.error("Toast non trovato!");
+        return;
+    }
+
+    toast.querySelector('.toast-body').innerHTML = `<span>${dish.nome}</span> aggiunto ai <a href="preferiti.html">Preferiti</a>`;
+
+    // Mostra il toast usando Bootstrap
+    let bsToast = new bootstrap.Toast(toast);
+    bsToast.show();
+}
+
 function addFavorite(myWishlist, arrayPiatti) {
     const btnFavorite = document.querySelectorAll('.modal .favorite-btn');
+    let count = document.querySelector('#preferiti .count');
 
-    btnFavorite.forEach((elem, i) => {
+    btnFavorite.forEach((elem) => {
+        let elemId = elem.getAttribute('data-id').split('-').pop();
         elem.addEventListener('click', () => {
             if(elem.children[0].classList.contains('bi-heart')) {
                 elem.innerHTML = `Rimuovi dai preferiti <i class="bi bi-heart-fill"></i>`;
                 arrayPiatti
                 .map(dish => {
-                    if(dish.id == i + 1) {
-                        arrayPiatti[i].favorite = true;
+                    if(dish.id == elemId) {
+                        arrayPiatti[parseInt(elemId)-1].favorite = true;
                         myWishlist.addDish(dish);
                         localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
+                        modifyToast(dish, elemId);
                     }
                 });
+
+                let container = document.querySelector('#preferiti .favorite-container') || null;
+                if(container != null) {
+                    container.innerHTML = '';
+                    myWishlist.displayDish();
+                }
             } else {
+                let elemId = elem.getAttribute('data-id').split('-').pop();
                 elem.innerHTML = `Salva nei preferiti <i class="bi bi-heart"></i>`;
                 arrayPiatti
                 .map(dish => {
-                    if(dish.id == i + 1) {
-                        arrayPiatti[i].favorite = false;
+                    if(dish.id == elemId) {
+                        arrayPiatti[parseInt(elemId) - 1].favorite = false;
                         myWishlist.removeDish(dish);
-                        console.log(myWishlist)
                         localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
                     }
                 });
+
+                let container = document.querySelector('#preferiti .favorite-container') || null;
+                if(container != null) {
+                    count.innerHTML = '';
+                    container.innerHTML = '';
+                    myWishlist.displayDish();
+                }
             }
         });
     });
@@ -175,10 +253,10 @@ function foodModal(i) {
                     <span class="text-large fw-medium display">1</span>
                     <button type='button' class="btn btn-outline-primary rounded-circle btn-plus"><i class="bi bi-plus-lg"></i></button>
                 </div>
-            <div class="d-flex gap-3 m-0 justify-content-between w-100 flex-wrap flex-md-nowrap">
+            <div class="d-flex gap-3 m-0 justify-content-between w-100 flex-column flex-md-row">
                 ${!i.favorite 
-                ? `<button type="button" class="favorite-btn btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0">Salva nei preferiti<i class="bi bi-heart"></i></button>` 
-                : `<button type="button" class="favorite-btn btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0">Rimuovi dai preferiti<i class="bi bi-heart-fill"></i></button>`}
+                ? `<button type="button" class="favorite-btn btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0" data-id="Favorite-${i.id}">Salva nei preferiti<i class="bi bi-heart"></i></button>` 
+                : `<button type="button" class="favorite-btn btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0" data-id="Favorite-${i.id}">Rimuovi dai preferiti<i class="bi bi-heart-fill"></i></button>`}
                 <button type="submit" class="btn btn-primary flex-grow-1 order-0 order-md-1" data-bs-dismiss="modal">Aggiungi all'ordine <span>${i.prezzo}</span></button>
             </div>
             </d>
@@ -251,25 +329,24 @@ function quantifier() {
 
 function runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb) {
     arrayPiattiThumb.forEach(elem => elem.classList.remove('active'));
-    /* console.log(active); */
     arrayPiattiThumb[active].classList.add('active');
-    switch (true) {
+    /* switch (true) {
      case (window.innerWidth >= 1200):
-         leftTransform = -((width_item + (6 * 18)) * active);
+         leftTransform = -((width_item + (6)) * active);
          break;
      case (window.innerWidth >= 992):
-         leftTransform = -((width_item + (4 * 18)) * active);
+         leftTransform = -((width_item + (4)) * active);
          break;
      case (window.innerWidth >= 768):
-         leftTransform = -((width_item + (4.5 * 18)) * active);
+         leftTransform = -((width_item + (4.5)) * active);
          break;
      case (window.innerWidth >= 481):
-         leftTransform = -((width_item + (4 * 18)) * active);
+         leftTransform = -((width_item + (4)) * active);
          break;
      default:
-         leftTransform = -((width_item + (2 * 18)) * active);
-     }
-     foodSlider.style.transform = `translateX(${leftTransform}px)`;
+    } */
+    leftTransform = -(25 * active);
+     foodSlider.style.transform = `translateX(${leftTransform}%)`;
  }
  
  function creaPiattoGrande(arrayPiatti, i) {
@@ -346,11 +423,13 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
 
         modale.children[0].addEventListener('shown.bs.modal', () => {
             modale.children[0].removeAttribute('inert');
+            modale.children[0].removeAttribute('aria-hidden');
         });
 
 
         modale.children[0].addEventListener('hidden.bs.modal', () => {
             modale.children[0].setAttribute('inert','');
+            modale.children[0].removeAttribute('aria-hidden');
         });
 
         modale = document.createElement('div');
@@ -379,16 +458,19 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
     let active = 0;
     let leftTransform = 0;
     let width_item = arrayPiattiSlide[active].offsetWidth;
-    
-    next.onclick = () => {
+    const nextClick = () => {
         active = active >= count - 1 ? 0 : active + 1;
         runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb);
     }
+    
+    next.onclick = nextClick;
 
     prev.onclick = () => {
         active = active <= 0 ? count - 1 : active - 1;
         runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb);
     }
+
+    setInterval(nextClick,2000);
     
     arrayPiattiThumb.forEach(elem => {
         elem.addEventListener('click', () => {
@@ -515,7 +597,7 @@ function eventoFiltro() {
                     elem.classList.add('filtrando');
                     allFilters.forEach(btn => {
                         if(btn.getAttribute('data-filtro') !== elem.getAttribute('data-filtro')) {
-                            console.log(btn.getAttribute('data-filtro'), elem.getAttribute('data-filtro'));
+
                             btn.classList.remove('filtrando');
                         } else {
                             btn.classList.add('filtrando');
@@ -562,10 +644,15 @@ function main() {
             break;
 
         case 'preferiti': 
-            headerTransform(50);
+            headerTransform(100);
             myWishlist.displayDish();
+            addFavorite(myWishlist, arrayPiatti);
+            emptyWishlist(myWishlist);
             break;
 
+        case 'accedi': 
+            
+            break;
         default:
             break;
     }

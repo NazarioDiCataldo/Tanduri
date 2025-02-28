@@ -21,7 +21,7 @@
                     <div class="d-flex d-lg-none align-items-center gap-3">
                       <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
-                      <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-person text-primary icon-size" href="profilo.html"></a></li>
+                      <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-person text-primary icon-size" href="accedi.html"></a></li>
                     </div>
                     <button class="navbar-toggler bg-white border-0 p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="offcanvasTop">
                       <span class="navbar-toggler-icon"></span>
@@ -63,7 +63,7 @@
                     <div class="navbar-nav align-items-center gap-3">
                       <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
-                      <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-person text-primary icon-size" href="profilo.html"></a></li>
+                      <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-person text-primary icon-size" href="accedi.html"></a></li>
                     </div>
                   </div>
                 </div>
@@ -72,11 +72,28 @@
     </header>
 
     <section class="container-fluid px-md-0 favorite-wrapper my-6">
-        <div class="container px-0 d.d-flex flex-column">
-            <h1 class="fs-2 text-primary">I tuoi piatti preferiti</h1>
-            <div class="favorite-container"></div>
+        <div class="container px-0 d-flex flex-column">
+            <h1 class="fs-2 text-primary mb-3 text-center text-lg-start">I tuoi piatti preferiti</h1>
+            <div class="count"></div>
+            <div class="favorite-container">
+            </div>
         </div>
     </section>
+
+    <section class="modal-wrapper" tabindex="-1">
+        
+    </section>
+
+    <div class="toast-container position-fixed p-3">
+      <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">
+            <span>Piatto</span> aggiunto ai <a href="preferiti.html">Preferiti</a>
+          </div>
+          <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
     
     <footer class="container-fluid px-md-0 py-3 bg-dark">
         <div class="container px-0 d-flex flex-wrap gap-3 justify-content-between text-light">

@@ -36,7 +36,7 @@
                     <div class="d-flex d-lg-none align-items-center gap-3">
                       <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
-                      <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-person text-primary icon-size" href="profilo.html"></a></li>
+                      <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-person text-primary icon-size" href="accedi.html"></a></li>
                     </div>
                     <button class="navbar-toggler bg-white border-0 p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="offcanvasTop">
                       <span class="navbar-toggler-icon"></span>
@@ -78,7 +78,7 @@
                     <div class="navbar-nav align-items-center gap-3">
                       <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
-                      <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-person text-primary icon-size" href="profilo.html"></a></li>
+                      <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-person text-primary icon-size" href="accedi.html"></a></li>
                     </div>
                   </div>
                 </div>
@@ -90,9 +90,37 @@
     <section class="container-fluid px-0 hero">
       <div class="container-fluid px-0">
         <div class="row m-0">
-          <div class="col-12 col-lg-6 d-flex flex-column align-items-center align-items-lg-start justify-content-center m-responsive bg-secondary">
+          <div class="col-12 col-lg-6 d-flex flex-column align-items-center align-items-lg-start justify-content-center m-responsive bg-secondary py-5">
             <h1 class="fs-1 text-primary mb-3 text-center text-lg-start">What is Lorem Ipsum</h1>
             <p class="mb-3 text-center text-lg-start">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s</p>
+            <div class="tripadvisor d-flex flex-column gap-2 mb-4">
+              <div class="top d-flex align-items-center gap-3">
+                <p class="mb-0 text-large fw-medium">Excelent</p>
+                <div class="box-wrapper d-flex gap-1">
+                  <div class="box bg-success text-light">
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <div class="box bg-success text-light">
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <div class="box bg-success text-light">
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <div class="box bg-success text-light">
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <div class="box bg-success text-light">
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+                <p class="text-small m-0"><span class="fw-semibold">4.9</span> out 5</p>
+              </div>
+              <div class="bottom d-flex align-items-center justify-content-evenly">
+                <p class="text-small m-0"><span class="fw-semibold">2,465</span> reviews</p>
+                <p class="mb-0 text-small">on</p>
+                <img src="img/trustpilot.png" alt="Logo trustpilot"> 
+              </div>
+            </div>
             <a href="menu.html" class="btn btn-primary">Consulta il menù</a>
           </div>
           <div class="col-12 col-lg-6 px-0 mb-3 mb-lg-0 bg-secondary wrapper">
@@ -150,6 +178,17 @@
     <section class="modal-wrapper" tabindex="-1">
         
     </section>
+
+    <div class="toast-container position-fixed p-3">
+      <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">
+            <span>Piatto</span> aggiunto ai <a href="preferiti.html">Preferiti</a>
+          </div>
+          <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
 
     <footer class="container-fluid px-md-0 py-3 bg-dark">
       <div class="container px-0 d-flex flex-wrap gap-3 justify-content-between text-light">
