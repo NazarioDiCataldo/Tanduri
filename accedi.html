@@ -14,20 +14,68 @@
 </head>
 <body id="accedi">
     
-    <section class="container-fluid px-md-0 bg-secondary">
-        <div class="container px-0">
-            <div class="row mx-0">
-                <div class="col-12 col-lg-6 d-none d-lg-block">
-                    <img src="img/accedi.webp" class="w-100 ratio-1x1" alt="Immagine generata di una ciotola in ceramica color mattone in cui sta cadendo del cibo indiano.">
+    <section class="container-fluid px-0 vh-100 overflow-hidden">
+        <div class="row mx-0 h-100">
+            <div class="col-12 col-lg-6 m-responsive pe-lg-6 d-flex flex-column gap-7">  
+                <a href="index.html" class="logo-link d-block mt-3"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
+                <div>
+                    <!-- <a href="index.html" class="btn btn-link text-small mb-2"><i class="bi bi-arrow-left-short"></i> Torna indietro</a> -->
+                    <p class="fs-3 text-primary">Rieccoti!</p>
+                    <p class="mb-5">Che ne dici di mangiare un Pollo Tandoori?</p>
+                    <form action="#" method="get">
+                        <div class="mb-5" id="accedi-email-div">
+                            <label for="accedi-email" class="form-label">Email <span class="text-primary">*</span></label>
+                            <input type="text" class="form-control" id="accedi-email" placeholder="name@example.com">
+                            <p class="mb-0"></p>
+                        </div>
+                        <div class="mb-5 position-relative password-container" id="accedi-password-div">
+                            <label for="accedi-password" class="form-label">Password <span class="text-primary">*</span></label>
+                            <input type="password" class="form-control" id="accedi-password">
+                            <i class="bi bi-eye position-absolute text-extra-large"></i>
+                            <p class="mb-0"></p>
+                        </div>
+                        <div class="form-check mb-5" id="accedi-check-div">
+                            <input class="form-check-input" type="checkbox" id="accedi-check">
+                            <label class="form-check-label text-small" for="accedi-check">
+                                Ho preso visione della <a href="#" class="btn btn-link text-small">Privacy Policy</a> <span class="text-primary">*</span>
+                            </label>
+                            <p class="mb-0"></p>
+                        </div>
+    
+                        <div class="d-flex flex-column gap-3">
+                            <button type="button" class="btn btn-primary" id="accedi-button">Accedi</button>
+                            <a href="registrati.html" class="btn btn-link text-small text-start">Non hai ancora un accout? Registrati</a>
+                            <a href="recupera.html" class="btn btn-link text-small text-start">Hai dimenticato la password?</a>
+                        </div>
+                    </form>
                 </div>
-                <div class="col-12 col-lg-6">
-
-                </div>
+                
+            </div>
+            <div class="col-12 col-lg-6 d-none d-lg-block px-0">
+                <img src="img/accedi.webp" class="w-100 h-100 ratio-1x1 object-fit-cover" alt="Immagine generata di una ciotola in ceramica color mattone in cui sta cadendo del cibo indiano.">
             </div>
         </div>
     </section>
     
+    <div class="modal fade" id="infoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="infoModalLabel">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <p class="modal-title fs-5 text-primary" id="infoModalLabel">Modal title</p>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p></p>
+            </div>
+            <div class="modal-footer border-0 bg-secondary">
+              <a href="index.html" class="btn btn-primary flex-grow-1 flex-lg-grow-0 float-end">Torna alla home</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
     <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/piatti.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

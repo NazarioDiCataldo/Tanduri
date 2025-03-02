@@ -28,6 +28,10 @@ function headerTransform(height) {
     });
 }
 
+function headerDropdown() {
+    const headerDiv = document.querySelector('.header .bi-person');
+}
+
 function wishlist() {
     return {
         dishes: JSON.parse(localStorage.getItem('FAVORITES')) || [],
@@ -608,6 +612,257 @@ function eventoFiltro() {
         });
 }
 
+function createUser(name, phone, email, password, logged = false) {
+    return {
+        name,
+        phone,
+        email,
+        password,
+        logged,
+        isLogged: function() {
+            this.logged = true;
+        },
+        logOut: function() {
+            this.logged = false;
+        }
+    }
+}
+
+function databaseUsers() {
+    return {
+        users: JSON.parse(localStorage.getItem('USERS')) || [],
+        addUser: function(user) {
+            this.users.push(user);
+            localStorage.setItem('USERS', JSON.stringify(this.users));
+        },
+        removeUser: function(user) {
+            this.users = this.users.filter(elem => elem.email != user.email);
+            localStorage.setItem('USERS', JSON.stringify(this.users));
+        }
+    }
+}
+
+function showPassword(id) {
+    const inputPassword = document.querySelector(`#${id}-password + i`);
+    const pwd = document.querySelector(`#${id}-password`);
+    inputPassword.addEventListener('click', () => {
+        if(inputPassword.classList.contains('bi-eye')) {
+            inputPassword.classList.remove('bi-eye');
+            inputPassword.classList.add('bi-eye-slash');
+            pwd.type = 'text';
+        } else {
+            inputPassword.classList.add('bi-eye');
+            inputPassword.classList.remove('bi-eye-slash');
+            pwd.type = 'password';
+        }
+    })
+}
+
+function checkNome(id) {
+    let nomeInputDiv = document.querySelector(`#${id}-nome-div`);
+    let nomeInput = document.querySelector(`#${id}-nome`);
+    const pErrore = document.querySelector(`#${id}-nome-div p`)
+    let nomeFlag = false;
+    let nomeRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ'’-]+(?: [A-Za-zÀ-ÖØ-öø-ÿ'’-]+)*$/
+
+    if(nomeInput.value.trim() == '') {
+        pErrore.textContent = 'Il campo non può essere vuoto';
+        nomeInputDiv.classList.add('input-errato')
+    } else {
+        if(nomeRegex.test(nomeInput.value.trim())) {
+            nomeFlag = true;
+            nomeInputDiv.classList.remove('input-errato')
+            pErrore.textContent = '';
+        } else {
+            pErrore.textContent = 'Nominativi non validi';
+            nomeInputDiv.classList.add('input-errato')
+        }
+    }
+    return {
+        flag: nomeFlag,
+        value: nomeInput.value,
+    };
+}
+
+function checkTelefono(id) {
+    let telefonoInputDiv = document.querySelector(`#${id}-telefono-div`);
+    let telefonoInput = document.querySelector(`#${id}-telefono`);
+    const pErrore = document.querySelector(`#${id}-telefono-div p`)
+    let telefonoFlag = false;
+    let telefonoRegex = /^[+][0-9]{2}[0-9]{10}$/
+
+    if(telefonoInput.value.trim() == '') {
+        pErrore.textContent = 'Il campo non può essere vuoto';
+        telefonoInputDiv.classList.add('input-errato')
+    } else {
+        if(telefonoRegex.test(telefonoInput.value.trim())) {
+            telefonoFlag = true;
+            telefonoInputDiv.classList.remove('input-errato')
+            pErrore.textContent = '';
+        } else {
+            pErrore.textContent = 'Numero di telefono non valido';
+            telefonoInputDiv.classList.add('input-errato')
+        }
+    }
+    return {
+        flag: telefonoFlag,
+        value: telefonoInput.value,
+    };
+}
+
+
+function checkEmail(id) {
+    let emailInputDiv = document.querySelector(`#${id}-email-div`);
+    let emailInput = document.querySelector(`#${id}-email`);
+    const pErrore = document.querySelector(`#${id}-email-div p`)
+    let emailFlag = false;
+    let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+
+    if(emailInput.value.trim() == '') {
+        pErrore.textContent = 'Il campo non può essere vuoto';
+        emailInputDiv.classList.add('input-errato')
+    } else {
+        if(emailRegex.test(emailInput.value.trim())) {
+            emailFlag = true;
+            emailInputDiv.classList.remove('input-errato')
+            pErrore.textContent = '';
+        } else {
+            pErrore.textContent = 'Email non valida';
+            emailInputDiv.classList.add('input-errato')
+        }
+    }
+    return {
+        flag: emailFlag,
+        value: emailInput.value,
+    };
+}
+
+function checkPassword(id) {
+    const passwordInputDiv = document.querySelector(`#${id}-password-div`);
+    const passwordInput = document.querySelector(`#${id}-password`);
+    const pErrore = document.querySelector(`#${id}-password-div p`)
+    let passwordFlag = false;
+    let passwordRegex = /^[a-zA-Z][a-zA-Z0-9]{1,}[a-zA-Z0-9]$/
+
+    if(passwordInput.value.trim() == '') {
+        pErrore.textContent = 'Il campo non può essere vuoto';
+        passwordInputDiv.classList.add('input-errato')
+    } else {
+        if(passwordRegex.test(passwordInput.value.trim())) {
+            passwordFlag = true;
+            pErrore.textContent = '';
+            passwordInputDiv.classList.remove('input-errato')
+        } else {
+            pErrore.textContent = 'Password non valida';
+            passwordInputDiv.classList.add('input-errato')
+        }
+    }
+
+    return {
+        flag: passwordFlag,
+        value: passwordInput.value,
+    };
+}
+
+function checkPrivacy(id) {
+    const checkInputDiv = document.querySelector(`#${id}-check-div`)
+    const checkInput = document.querySelector(`#${id}-check`);
+    const checkedInput = document.querySelectorAll(`#${id}-check:checked`);
+    const pErrore = document.querySelector(`#${id}-check-div p`)
+    let checkFlag = false;
+
+    if(checkedInput.length > 0) {
+        checkFlag = true;
+        pErrore.textContent = '';
+        checkInputDiv.classList.remove('input-errato')
+    } else {
+        pErrore.textContent = 'Il campo è obbligatorio';
+        checkInputDiv.classList.add('input-errato')
+    }
+    
+    return checkFlag;
+}
+
+function controllaLogin(id, data) {
+    const myModal = new bootstrap.Modal(document.getElementById("infoModal"));
+
+    if(id === 'accedi') {
+        if(checkEmail(id).flag && checkPassword(id).flag && checkPrivacy(id)) {
+            if(data.users.some(u => u.email === checkEmail(id).value && u.password === checkPassword(id).value)) {
+                data.users.forEach(elem => {
+                    if(elem.email === checkEmail(id).value) {
+                        elem.logged = true;
+                        document.querySelector('.modal-title').textContent = `Accesso effettuato`;
+                        document.querySelector('.modal-body p').textContent = `Che piacere rivederti, ${elem.name}.`
+                        document.querySelector('.modal-footer').style.display = 'flex';
+                        myModal.show();
+                        return;
+                    }
+                });
+
+            } else {
+                document.querySelector('.modal-title').textContent = `Dati sconosciuti`;
+                document.querySelector('.modal-body p').textContent = `Email e/o password sconosciuta/e.`
+                document.querySelector('.modal-footer').style.display = 'none';
+                myModal.show();
+                return;
+            }
+        } else {
+            checkEmail(id);
+            checkPassword(id);
+            checkPrivacy(id);
+        }
+    } else if(id === 'registrati') {
+        if(checkNome(id).flag && checkTelefono(id).flag && checkEmail(id).flag && checkPassword(id).flag && checkPrivacy(id)) {
+            if(!data.users.some(user => user.email === checkEmail(id).value)) {
+                data.addUser({ 
+                    name: checkNome(id).value,
+                    phone: checkTelefono(id).value,
+                    email: checkEmail(id).value,
+                    password: checkPassword(id).value,
+                    logged: true,
+                 });
+                document.querySelector('.modal-title').textContent = `Registrazione effettuata`;
+                document.querySelector('.modal-body p').textContent = `Che piacere averi tra noi, ${checkNome(id).value}.`
+                document.querySelector('.modal-footer').style.display = 'flex';
+                myModal.show();
+                return;
+            } else {
+                document.querySelector('.modal-title').textContent = `Account esistente`;
+                document.querySelector('.modal-body p').textContent = `Esiste già un account con questi dati.`
+                document.querySelector('.modal-footer').style.display = 'none';
+                myModal.show();
+                return;
+            }
+        } else {
+            checkNome(id);
+            checkTelefono(id);
+            checkEmail(id);
+            checkPassword(id);
+            checkPrivacy(id);
+        }
+    } else if(id === 'recupera') {
+        if(checkEmail(id).flag && checkPrivacy(id).flag) {
+            data.users.forEach(user => {
+                if(checkEmail(id).value === user.email) {
+                    document.querySelector('.modal-title').textContent = `Codice inviato`;
+                    document.querySelector('.modal-body p').textContent = `E' stato inviato un codice alla tua email.`
+                    myModal.show();
+                    return;
+                } else {
+                    document.querySelector('.modal-title').textContent = `Email sconosciuta`;
+                    document.querySelector('.modal-body p').textContent = `Account non trovato.`
+                    myModal.show();
+                    return;
+                }
+            });
+        } else {
+            checkEmail(id);
+            checkPrivacy(id);
+        }
+    }
+}
+
 function main() {
     let pointer =  document.body.id;
     const homeModalWrapper = document.querySelector('#home .modal-wrapper');
@@ -616,6 +871,7 @@ function main() {
     let urlCategoria = window.location.search.split('category=').pop() || '';
     
     let myWishlist = wishlist();
+    let usersList = databaseUsers();
     
     let arrayPiatti = piatti
         .map(piatto => {
@@ -651,8 +907,29 @@ function main() {
             break;
 
         case 'accedi': 
-            
+            showPassword('accedi');
+            document.querySelector(`#accedi-email`).addEventListener('input', () => checkEmail('accedi'));
+            document.querySelector(`#accedi-password`).addEventListener('input', () => checkPassword('accedi'));
+            document.querySelector(`#accedi-check`).addEventListener('change', () => checkPrivacy('accedi'));
+            document.querySelector('#accedi-button').addEventListener('click', () => controllaLogin('accedi', usersList));
             break;
+
+        case 'registrati': 
+            showPassword('registrati');
+            document.querySelector(`#registrati-nome`).addEventListener('input', () => checkNome('registrati'));
+            document.querySelector(`#registrati-telefono`).addEventListener('input', () => checkTelefono('registrati'));
+            document.querySelector(`#registrati-email`).addEventListener('input', () => checkEmail('registrati'));
+            document.querySelector(`#registrati-password`).addEventListener('input', () => checkPassword('registrati'));
+            document.querySelector(`#registrati-check`).addEventListener('change', () => checkPrivacy('registrati'));
+            document.querySelector('#registrati-button').addEventListener('click', () => controllaLogin('registrati', usersList));
+            break;
+
+        case 'recupera': 
+            document.querySelector(`#recupera-email`).addEventListener('input', () => checkEmail('recupera'));
+            document.querySelector(`#recupera-check`).addEventListener('change', () => checkPrivacy('recupera'));
+            document.querySelector('#recupera-button').addEventListener('click', () => controllaLogin('recupera', usersList));
+            break;
+
         default:
             break;
     }
