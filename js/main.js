@@ -28,8 +28,35 @@ function headerTransform(height) {
     });
 }
 
-function headerDropdown() {
-    const headerDiv = document.querySelector('.header .bi-person');
+function headerDropdown(data) {
+    const toggleDropdown = document.querySelector('.header .bi-person span'); //[0] Offcanvas (Mobile), [1] Desktop 
+    const dropdownLogged = document.querySelectorAll('.dropdown-menu .logged');
+    const dropdownDefault = document.querySelectorAll('.dropdown-menu .default');
+    console.log(data);
+
+    if(data.getLogged()) {
+        if(window.innerWidth >= 992) {
+            toggleDropdown.textContent = `Ciao, ${data.getLogged().name.split(' ').shift()}`;
+        }
+        dropdownLogged.forEach(elem => elem.style.display = 'block');
+        dropdownDefault.forEach(elem => elem.style.display = 'none');
+    } else {
+        if(window.innerWidth >= 992) {
+            toggleDropdown.textContent = ``;
+        }
+        dropdownLogged.forEach(elem => elem.style.display = 'none');
+        dropdownDefault.forEach(elem => elem.style.display = 'block');
+    }
+}
+
+function logout(usersList) {
+    const logoutBtn = document.querySelectorAll('.logout-button'); 
+
+    logoutBtn.forEach(elem => elem.addEventListener('click', () => {
+        usersList.getLogged().logged = false;
+        localStorage.setItem('USERS', JSON.stringify(usersList.users));
+        location.reload();
+    }));
 }
 
 function wishlist() {
@@ -638,6 +665,9 @@ function databaseUsers() {
         removeUser: function(user) {
             this.users = this.users.filter(elem => elem.email != user.email);
             localStorage.setItem('USERS', JSON.stringify(this.users));
+        },
+        getLogged: function() {
+            return this.users.find(user => user.logged === true);
         }
     }
 }
@@ -786,6 +816,7 @@ function checkPrivacy(id) {
 function controllaLogin(id, data) {
     const myModal = new bootstrap.Modal(document.getElementById("infoModal"));
 
+
     if(id === 'accedi') {
         if(checkEmail(id).flag && checkPassword(id).flag && checkPrivacy(id)) {
             if(data.users.some(u => u.email === checkEmail(id).value && u.password === checkPassword(id).value)) {
@@ -796,6 +827,7 @@ function controllaLogin(id, data) {
                         document.querySelector('.modal-body p').textContent = `Che piacere rivederti, ${elem.name}.`
                         document.querySelector('.modal-footer').style.display = 'flex';
                         myModal.show();
+                        localStorage.setItem('USERS', JSON.stringify(data.users));
                         return;
                     }
                 });
@@ -884,6 +916,8 @@ function main() {
         case 'home': 
             createMarquee();
             headerTransform(window.innerHeight);
+            headerDropdown(usersList);
+            logout(usersList);
             heroFoodSlider(arrayPiatti, homeModalWrapper);
             quantifier();
             addFavorite(myWishlist, arrayPiatti);
