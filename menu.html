@@ -14,63 +14,81 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="menu">
-      <header class="container-fluid py-0 px-md-0 bg-white position-sticky top-0 z-100 header">
-          <div class="container px-0">
-              <nav class="navbar navbar-expand-lg py-0">
-                  <a href="index.html" class="logo-link"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
-                    <div class="d-flex gap-3">
-                      <div class="d-flex d-lg-none align-items-center gap-3">
-                        <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
-                        <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
-                        <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-person text-primary icon-size" href="accedi.html"></a></li>
-                      </div>
-                      <button class="navbar-toggler bg-white border-0 p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="offcanvasTop">
-                        <span class="navbar-toggler-icon"></span>
-                      </button>
-                    </div>
-                    
-                    <div class="offcanvas offcanvas-start bg-secondary d-lg-none vh-100" tabindex="-1" id="mobileMenu" data-bs-backdrop="static" aria-labelledby="offcanvasTopLabel">
-                      <div class="offcanvas-header p-3 d-flex justify-content-between">
-                        <a href="index.html" class="logo-link"><img src="img/logo-positivo.svg" alt="Logo in versione positiva del brand Tanduri" class="h-100 w-100"></a>
-                        <button type="button" class="btn-close p-0 m-0" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                      </div>
-                      <div class="offcanvas-body px-0">
-                        <ul class="w-100 justify-content-center d-flex flex-column gap-6 px-0 mb-0">
-                          <li class="nav-item fw-medium">
-                            <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="index.html">Home</a>
-                          </li>
-                          <li class="nav-item">
-                            <a class="nav-link text-primary fs-2 text-center active" aria-current="page" href="menu.html">Menù</a>
-                          </li>
-                          <li class="nav-item">
-                            <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="preferiti.html">Preferiti</a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                    
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                      <ul class="navbar-nav w-100 justify-content-center gap-3">
-                        <li class="nav-item fw-medium">
-                          <a class="nav-link text-primary py-3 px-1" aria-current="page" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link active text-primary py-3 px-1" aria-current="page" href="menu.html">Menù</a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link text-primary py-3 px-1" aria-current="page" href="preferiti.html">Preferiti</a>
-                        </li>
+  <header class="container-fluid py-0 px-md-0 bg-white position-sticky top-0 z-100 header">
+    <div class="container px-0">
+        <nav class="navbar navbar-expand-lg py-0">
+            <a href="index.html" class="logo-link"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
+              <div class="d-flex gap-3">
+                <div class="d-flex d-lg-none align-items-center gap-3">
+                  <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
+                  <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
+                  <li class="nav-item">
+                    <div class="dropdown">
+                      <button type="button" class="nav-link py-3 px-1 bi bi-person text-primary icon-size dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"></button>
+                      <ul class="dropdown-menu border-0">
+                        <li class="default"><a class="btn btn-link px-3 py-1" href="accedi.html">Accedi</a></li>
+                        <li class="default"><a class="btn btn-link px-3 py-1" href="registrati.html">Registrati</a></li>
+                        <li class="logged"><button class="btn btn-link px-3 py-1 logout-button" type="button" id="">Logout</button></li>
                       </ul>
-                      <div class="navbar-nav align-items-center gap-3">
-                        <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
-                        <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
-                        <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-person text-primary icon-size" href="accedi.html"></a></li>
-                      </div>
                     </div>
-                  </div>
-                </nav>
-          </div>
-      </header>
+                  </li>
+                </div>
+                <button class="navbar-toggler bg-white border-0 p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="offcanvasTop">
+                  <span class="navbar-toggler-icon"></span>
+                </button>
+              </div>
+              
+              <div class="offcanvas offcanvas-start bg-secondary d-lg-none vh-100" tabindex="-1" id="mobileMenu" data-bs-backdrop="static" aria-labelledby="offcanvasTopLabel">
+                <div class="offcanvas-header p-3 d-flex justify-content-between">
+                  <a href="index.html" class="logo-link"><img src="img/logo-positivo.svg" alt="Logo in versione positiva del brand Tanduri" class="h-100 w-100"></a>
+                  <button type="button" class="btn-close p-0 m-0" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body px-0">
+                  <ul class="w-100 justify-content-center d-flex flex-column gap-6 px-0 mb-0">
+                    <li class="nav-item fw-medium">
+                      <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link active text-primary fs-2 text-center" aria-current="page" href="menu.html">Menù</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="preferiti.html">Preferiti</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav w-100 justify-content-center gap-3">
+                  <li class="nav-item fw-medium">
+                    <a class="nav-link text-primary py-3 px-1" aria-current="page" href="index.html">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active text-primary py-3 px-1" aria-current="page" href="menu.html">Menù</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link text-primary py-3 px-1" aria-current="page" href="preferiti.html">Preferiti</a>
+                  </li>
+                </ul>
+                <div class="navbar-nav align-items-center gap-3">
+                  <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
+                  <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
+                  <li class="nav-item">
+                    <div class="dropdown">
+                      <button type="button" class="nav-link py-3 px-1 bi bi-person text-primary icon-size dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><span class="text-small ps-1"></span></button>
+                      <ul class="dropdown-menu border-0">
+                        <li class="default"><a class="btn btn-link px-3 py-1" href="accedi.html">Accedi</a></li>
+                        <li class="default"><a class="btn btn-link px-3 py-1" href="registrati.html">Registrati</a></li>
+                        <li class="logged"><button class="btn btn-link px-3 py-1 logout-button" type="button" id="">Logout</button></li>
+                      </ul>
+                    </div>
+                  </li>
+                </div>
+              </div>
+            </div>
+          </nav>
+    </div>
+</header>
       
 
       <section class="container-fluid px-0 filter pt-3 d-lg-none">
@@ -137,6 +155,24 @@
               <span>Piatto</span> aggiunto ai <a href="preferiti.html">Preferiti</a>
             </div>
             <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="favoriteModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="favoriteModalLabel">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <p class="modal-title fs-5 text-primary" id="favoriteModalLabel">Esegui l'accesso</p>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p>Per poter salvare i piatti nei preferiti devi registrarti o eseguire l'acceso</p>
+            </div>
+            <div class="modal-footer border-0 bg-secondary d-flex flex-column flex-lg-row">
+              <a href="registrati.html" class="btn btn-outline-primary flex-grow-1 order-1 order-lg-0">Registrati</a>
+              <a href="accedi.html" class="btn btn-primary flex-grow-1 order-0 order-lg-1">Accedi</a>
+            </div>
           </div>
         </div>
       </div>

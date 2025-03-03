@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrello</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="carrello">
+    <header class="container-fluid py-0 px-md-0 bg-white position-sticky top-0 z-3 header">
+        <div class="container px-0">
+            <nav class="navbar navbar-expand-lg py-0">
+                <a href="index.html" class="logo-link"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
+                  <div class="d-flex gap-3">
+                    <div class="d-flex d-lg-none align-items-center gap-3">
+                      <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
+                      <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
+                      <li class="nav-item">
+                        <div class="dropdown">
+                          <button type="button" class="nav-link py-3 px-1 bi bi-person text-primary icon-size dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"></button>
+                          <ul class="dropdown-menu border-0">
+                            <li class="default"><a class="btn btn-link px-3 py-1" href="accedi.html">Accedi</a></li>
+                            <li class="default"><a class="btn btn-link px-3 py-1" href="registrati.html">Registrati</a></li>
+                            <li class="logged"><button class="btn btn-link px-3 py-1 logout-button" type="button" id="">Logout</button></li>
+                          </ul>
+                        </div>
+                      </li>
+                    </div>
+                    <button class="navbar-toggler bg-white border-0 p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="offcanvasTop">
+                      <span class="navbar-toggler-icon"></span>
+                    </button>
+                  </div>
+                  
+                  <div class="offcanvas offcanvas-start bg-secondary d-lg-none vh-100" tabindex="-1" id="mobileMenu" data-bs-backdrop="static" aria-labelledby="offcanvasTopLabel">
+                    <div class="offcanvas-header p-3 d-flex justify-content-between">
+                      <a href="index.html" class="logo-link"><img src="img/logo-positivo.svg" alt="Logo in versione positiva del brand Tanduri" class="h-100 w-100"></a>
+                      <button type="button" class="btn-close p-0 m-0" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body px-0">
+                      <ul class="w-100 justify-content-center d-flex flex-column gap-6 px-0 mb-0">
+                        <li class="nav-item fw-medium">
+                          <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                          <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="menu.html">Menù</a>
+                        </li>
+                        <li class="nav-item">
+                          <div class="dropdown">
+                            <button type="button" class="nav-link py-3 px-1 bi bi-person text-primary icon-size dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"></button>
+                            <ul class="dropdown-menu border-0">
+                              <li class="default"><a class="btn btn-link px-3 py-1" href="accedi.html">Accedi</a></li>
+                              <li class="default"><a class="btn btn-link px-3 py-1" href="registrati.html">Registrati</a></li>
+                              <li class="logged"><button class="btn btn-link px-3 py-1 logout-button" type="button" id="">Logout</button></li>
+                            </ul>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav w-100 justify-content-center gap-3">
+                      <li class="nav-item fw-medium">
+                        <a class="nav-link text-primary py-3 px-1" aria-current="page" href="index.html">Home</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link text-primary py-3 px-1" aria-current="page" href="menu.html">Menù</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link text-primary py-3 px-1" aria-current="page" href="preferiti.html">Preferiti</a>
+                      </li>
+                    </ul>
+                    <div class="navbar-nav align-items-center gap-3">
+                      <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
+                      <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
+                      <li class="nav-item">
+                        <div class="dropdown">
+                          <button type="button" class="nav-link py-3 px-1 bi bi-person text-primary icon-size dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><span></span></button>
+                          <ul class="dropdown-menu border-0">
+                            <li class="default"><a class="btn btn-link px-3 py-1" href="accedi.html">Accedi</a></li>
+                            <li class="default"><a class="btn btn-link px-3 py-1" href="registrati.html">Registrati</a></li>
+                            <li class="logged"><button class="btn btn-link px-3 py-1 logout-button" type="button" id="">Logout</button></li>
+                          </ul>
+                        </div>
+                      </li>
+                    </div>
+                  </div>
+                </div>
+              </nav>
+        </div>
+    </header>
+
+    <section class="container-fluid px-md-0 my-6">
+        <div class="container px-0 position-relative">
+            <div class="row mx-0 cart-full">
+                <div class="col-12 col-lg-6 px-0 pe-lg-3">
+                    <h1 class="fs-2 text-primary mb-5">Il tuo carrello</h1>
+                    <form action="#" method="get">
+                        <div class="select-date">
+                            <p class="text-primary fs-3 mb-3">Orario di ritiro</p>
+                            <p>Quando passerai a ritirare l'ordine?</p>
+                            <div class="w-100 radio-container d-flex flex-column flex-xl-row gap-4 mb-5" id="select-date-div">
+                                <label for="early" class="button-date p-3 flex-grow-1 rounded-3 d-flex justify-content-between"> 
+                                    <div class="d-flex flex-column gap-2">
+                                        <span class="fw-medium text-black">Entro 10 - 20 min</span>
+                                        <span class="text-small text-dark">Il prima possibile</span>
+                                    </div>
+                                    <input type="radio" name="select-date" id="early">
+                                </label>
+                                <label for="later" class="button-date p-3 flex-grow-1 rounded-3 d-flex justify-content-between"> 
+                                    <div class="d-flex flex-column gap-2">
+                                        <span class="fw-medium text-black">Programma Orario</span>
+                                        <input type="datetime-local">
+                                    </div>
+                                    <input type="radio" name="select-date" id="later">
+                                </label>
+                            </div>
+                            <div class="mb-5 w-100 px-0" id="carrello-telefono-div">
+                                <label for="carrello-telefono" class="form-label">Telefono <span class="text-primary">*</span></label>
+                                <input type="text" class="form-control" id="carrello-telefono" placeholder="+390123456789">
+                                <p class="mb-0"></p>
+                            </div>
+                            <div class="form-check mb-5" id="carrello-check-div">
+                                <input class="form-check-input" type="checkbox" id="carrello-check">
+                                <label class="form-check-label text-small" for="carrello-check">
+                                    Ho preso visione della <a href="#" class="btn btn-link text-small">Privacy Policy</a> <span class="text-primary">*</span>
+                                </label>
+                                <p class="mb-0"></p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-12 col-lg-6 px-0 ps-lg-3">
+
+                </div>
+            </div>  
+            <div class="col-9 card-empty mx-auto">
+                <div class="w-100 d-flex flex-column align-items-center">
+                    <img src="img/dish.svg" class="dish-icon m-3" alt="Illustrazione vettoriale di un piatto vuoto">
+                    <p class="text-primary fs-4 text-center">Ops..non hai ancora scelto nessun piatto</p>
+                    <p></p>
+                    <a class="btn btn-primary" href="menu.html">Consulta il menù</a>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary rounded-circle z-2 position-absolute arrow" id="prev"><</button>
+            <button type="button" class="btn btn-outline-primary rounded-circle z-2 position-absolute arrow" id="next">></button>
+            <div class="control-div d-flex gap-3">
+
+            </div>
+            <div class="slider-wrapper pb-3 mt-7">
+                <p class="text-primary fs-4 text-center text-lg-start">Ti potrebbe anche interessare</p>
+                <div class="col-10 col-md-8 col-lg-10 col-xl-12 col-xxl-10 px-0 mx-auto">
+                    <div class="slider-container w-100">
+    
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Container delle modali -->
+    <section class="modal-wrapper" tabindex="-1">
+        
+    </section>
+
+    <div class="modal fade" id="favoriteModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="favoriteModalLabel">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <p class="modal-title fs-5 text-primary" id="favoriteModalLabel">Esegui l'accesso</p>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Per poter salvare i piatti nei preferiti devi registrarti o eseguire l'acceso</p>
+          </div>
+          <div class="modal-footer border-0 bg-secondary d-flex flex-column flex-lg-row">
+            <a href="registrati.html" class="btn btn-outline-primary flex-grow-1 order-1 order-lg-0">Registrati</a>
+            <a href="accedi.html" class="btn btn-primary flex-grow-1 order-0 order-lg-1">Accedi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="container-fluid px-md-0 py-3 bg-dark">
+        <div class="container px-0 d-flex flex-wrap gap-3 justify-content-between text-light">
+          <div class="d-flex gap-3 flex-wrap justify-content-center justify-content-lg-start order-1 order-lg-0">
+            <p class="mb-0 text-extra-small text-center text-lg-start">Copyright © 2025 Tanduri</p>
+            <p class="mb-0 text-extra-small text-center text-lg-start">CF. 00120680079</p>
+            <p class="mb-0 text-extra-small text-center text-lg-start">P.IVA 00040890071</p>
+            <p class="mb-0 text-extra-small text-center text-lg-start">info@tanduri.it</p>
+            <a href="#" class="text-light mb-0 text-extra-small text-center text-lg-start">Privacy Policy</a>
+          </div>
+          <div class="d-flex gap-3 justify-content-center justify-content-lg-start order-0 order-lg-1">
+            <a href="#" class="text-light mb-0 bi bi-facebook text-center text-lg-start"></a>
+            <a href="#" class="text-light mb-0 bi bi-instagram text-center text-lg-start"></a>
+            <a href="#" class="text-light mb-0 bi bi-tiktok text-center text-lg-start"></a>
+          </div>
+        </div>
+      </footer>
+
+      <script src="js/bootstrap.bundle.js"></script>
+      <script src="js/piatti.js"></script>
+      <script src="js/main.js"></script>
+</body>
+</html>

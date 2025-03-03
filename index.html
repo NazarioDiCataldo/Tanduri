@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body id="home">
+<body id="home" class="px-0">
     <section class="container-fluid px-md-0 bg-dark py-1 text-light top-bar w-100">
       <div class="container px-0 d-none d-md-flex justify-content-between">
         <div>
@@ -28,7 +28,7 @@
         <p class="mb-0 text-extra-small text-center w-100">Prenota: <i class="bi bi-telephone"></i> +39 339 674 4316</p>
       </div>
     </section>
-    <header class="container-fluid py-0 px-md-0 bg-white position-sticky top-0 z-100 header">
+    <header class="container-fluid py-0 px-md-0 bg-white position-sticky top-0 z-3 header">
         <div class="container px-0">
             <nav class="navbar navbar-expand-lg py-0">
                 <a href="index.html" class="logo-link"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
@@ -191,11 +191,28 @@
       </div>
     </div>
 
-
     <!-- Container delle modali -->
     <section class="modal-wrapper" tabindex="-1">
         
     </section>
+
+    <div class="modal fade" id="favoriteModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="favoriteModalLabel">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <p class="modal-title fs-5 text-primary" id="favoriteModalLabel">Esegui l'accesso</p>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Per poter salvare i piatti nei preferiti devi registrarti o eseguire l'acceso</p>
+          </div>
+          <div class="modal-footer border-0 bg-secondary d-flex flex-column flex-lg-row">
+            <a href="registrati.html" class="btn btn-outline-primary flex-grow-1 order-1 order-lg-0">Registrati</a>
+            <a href="accedi.html" class="btn btn-primary flex-grow-1 order-0 order-lg-1">Accedi</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="toast-container position-fixed p-3">
       <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">

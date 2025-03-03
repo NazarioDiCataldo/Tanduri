@@ -42,7 +42,7 @@
                           <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="menu.html">Menù</a>
                         </li>
                         <li class="nav-item">
-                          <a class="nav-link text-primary fs-2 text-center active" aria-current="page" href="preferiti.html">Preferiti</a>
+                          <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="preferiti.html">Preferiti</a>
                         </li>
                       </ul>
                     </div>
@@ -63,7 +63,16 @@
                     <div class="navbar-nav align-items-center gap-3">
                       <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
-                      <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-person text-primary icon-size" href="accedi.html"></a></li>
+                      <li class="nav-item">
+                        <div class="dropdown">
+                          <button type="button" class="nav-link py-3 px-1 bi bi-person text-primary icon-size dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><span></span></button>
+                          <ul class="dropdown-menu border-0">
+                            <li class="default"><a class="btn btn-link px-3 py-1" href="accedi.html">Accedi</a></li>
+                            <li class="default"><a class="btn btn-link px-3 py-1" href="registrati.html">Registrati</a></li>
+                            <li class="logged"><button class="btn btn-link px-3 py-1 logout-button" type="button" id="">Logout</button></li>
+                          </ul>
+                        </div>
+                      </li>
                     </div>
                   </div>
                 </div>
@@ -83,6 +92,24 @@
     <section class="modal-wrapper" tabindex="-1">
         
     </section>
+
+    <div class="modal fade" id="favoriteModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="favoriteModalLabel">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <p class="modal-title fs-5 text-primary" id="favoriteModalLabel">Esegui l'accesso</p>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Per poter salvare i piatti nei preferiti devi registrarti o eseguire l'acceso</p>
+          </div>
+          <div class="modal-footer border-0 bg-secondary d-flex flex-column flex-lg-row">
+            <a href="registrati.html" class="btn btn-outline-primary flex-grow-1 order-1 order-lg-0">Registrati</a>
+            <a href="accedi.html" class="btn btn-primary flex-grow-1 order-0 order-lg-1">Accedi</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="toast-container position-fixed p-3">
       <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">

@@ -29,10 +29,9 @@ function headerTransform(height) {
 }
 
 function headerDropdown(data) {
-    const toggleDropdown = document.querySelector('.header .bi-person span'); //[0] Offcanvas (Mobile), [1] Desktop 
-    const dropdownLogged = document.querySelectorAll('.dropdown-menu .logged');
-    const dropdownDefault = document.querySelectorAll('.dropdown-menu .default');
-    console.log(data);
+    let toggleDropdown = document.querySelector('.header .bi-person span'); //[0] Offcanvas (Mobile), [1] Desktop 
+    let dropdownLogged = document.querySelectorAll('.dropdown-menu .logged');
+    let dropdownDefault = document.querySelectorAll('.dropdown-menu .default');
 
     if(data.getLogged()) {
         if(window.innerWidth >= 992) {
@@ -159,48 +158,54 @@ function modifyToast(dish, btnId) {
     bsToast.show();
 }
 
-function addFavorite(myWishlist, arrayPiatti) {
+function addFavorite(myWishlist, arrayPiatti, usersList) {
     const btnFavorite = document.querySelectorAll('.modal .favorite-btn');
+    let modalFavorite = new bootstrap.Modal(document.getElementById("favoriteModal"));
     let count = document.querySelector('#preferiti .count');
 
     btnFavorite.forEach((elem) => {
         let elemId = elem.getAttribute('data-id').split('-').pop();
         elem.addEventListener('click', () => {
-            if(elem.children[0].classList.contains('bi-heart')) {
-                elem.innerHTML = `Rimuovi dai preferiti <i class="bi bi-heart-fill"></i>`;
-                arrayPiatti
-                .map(dish => {
-                    if(dish.id == elemId) {
-                        arrayPiatti[parseInt(elemId)-1].favorite = true;
-                        myWishlist.addDish(dish);
-                        localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
-                        modifyToast(dish, elemId);
+            if(usersList.getLogged()) {
+                if(elem.children[0].classList.contains('bi-heart')) {
+                    elem.innerHTML = `Rimuovi dai preferiti <i class="bi bi-heart-fill"></i>`;
+                    arrayPiatti
+                    .map(dish => {
+                        if(dish.id == elemId) {
+                            arrayPiatti[parseInt(elemId)-1].favorite = true;
+                            myWishlist.addDish(dish);
+                            localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
+                            modifyToast(dish, elemId);
+                        }
+                    });
+    
+                    let container = document.querySelector('#preferiti .favorite-container') || null;
+                    if(container != null) {
+                        container.innerHTML = '';
+                        myWishlist.displayDish();
                     }
-                });
-
-                let container = document.querySelector('#preferiti .favorite-container') || null;
-                if(container != null) {
-                    container.innerHTML = '';
-                    myWishlist.displayDish();
+                } else {
+                    let elemId = elem.getAttribute('data-id').split('-').pop();
+                    elem.innerHTML = `Salva nei preferiti <i class="bi bi-heart"></i>`;
+                    arrayPiatti
+                    .map(dish => {
+                        if(dish.id == elemId) {
+                            arrayPiatti[parseInt(elemId) - 1].favorite = false;
+                            myWishlist.removeDish(dish);
+                            localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
+                        }
+                    });
+    
+                    let container = document.querySelector('#preferiti .favorite-container') || null;
+                    if(container != null) {
+                        count.innerHTML = '';
+                        container.innerHTML = '';
+                        myWishlist.displayDish();
+                    }
                 }
             } else {
-                let elemId = elem.getAttribute('data-id').split('-').pop();
-                elem.innerHTML = `Salva nei preferiti <i class="bi bi-heart"></i>`;
-                arrayPiatti
-                .map(dish => {
-                    if(dish.id == elemId) {
-                        arrayPiatti[parseInt(elemId) - 1].favorite = false;
-                        myWishlist.removeDish(dish);
-                        localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
-                    }
-                });
-
-                let container = document.querySelector('#preferiti .favorite-container') || null;
-                if(container != null) {
-                    count.innerHTML = '';
-                    container.innerHTML = '';
-                    myWishlist.displayDish();
-                }
+                document.getElementById("favoriteModal").style.backgroundColor = 'rgba(25,25,25,0.3)';
+                modalFavorite.show();
             }
         });
     });
@@ -358,26 +363,11 @@ function quantifier() {
     });
 }
 
-function runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb) {
+function runSlider(active, leftTransform, foodSlider, arrayPiattiThumb) {
     arrayPiattiThumb.forEach(elem => elem.classList.remove('active'));
     arrayPiattiThumb[active].classList.add('active');
-    /* switch (true) {
-     case (window.innerWidth >= 1200):
-         leftTransform = -((width_item + (6)) * active);
-         break;
-     case (window.innerWidth >= 992):
-         leftTransform = -((width_item + (4)) * active);
-         break;
-     case (window.innerWidth >= 768):
-         leftTransform = -((width_item + (4.5)) * active);
-         break;
-     case (window.innerWidth >= 481):
-         leftTransform = -((width_item + (4)) * active);
-         break;
-     default:
-    } */
     leftTransform = -(25 * active);
-     foodSlider.style.transform = `translateX(${leftTransform}%)`;
+    foodSlider.style.transform = `translateX(${leftTransform}%)`;
  }
  
  function creaPiattoGrande(arrayPiatti, i) {
@@ -483,22 +473,22 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
     const slider = document.querySelector('.slider-wrapper');
     const prev = document.querySelector('#prev');
     const next = document.querySelector('#next');
-    const arrayPiattiSlide = document.querySelectorAll('.slider-wrapper .slide');
-    const arrayPiattiThumb = document.querySelectorAll('.slider-wrapper .control');
+    const arrayPiattiSlide = document.querySelectorAll('#home .slider-wrapper .slide');
+    const arrayPiattiThumb = document.querySelectorAll('#home .slider-wrapper .control');
     const count = arrayPiattiSlide.length;
     let active = 0;
     let leftTransform = 0;
     let width_item = arrayPiattiSlide[active].offsetWidth;
     const nextClick = () => {
         active = active >= count - 1 ? 0 : active + 1;
-        runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb);
+        runSlider(active, leftTransform, foodSlider, arrayPiattiThumb);
     }
     
     next.onclick = nextClick;
 
     prev.onclick = () => {
         active = active <= 0 ? count - 1 : active - 1;
-        runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb);
+        runSlider(active, leftTransform, foodSlider, arrayPiattiThumb);
     }
 
     setInterval(nextClick,2000);
@@ -506,9 +496,167 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
     arrayPiattiThumb.forEach(elem => {
         elem.addEventListener('click', () => {
             active = parseInt(elem.getAttribute('data-index'));
-            runSlider(active, leftTransform, width_item, foodSlider, arrayPiattiThumb);
+            runSlider(active, leftTransform, foodSlider, arrayPiattiThumb);
         }) 
     });
+}
+
+function generateControl(controlDiv) {
+    let index = document.querySelector('.control:is(.active)') == null ? 0 : parseInt(document.querySelector('.control:is(.active)').getAttribute('data-target'));
+    controlDiv.innerHTML = ''; 
+    if(window.innerWidth >= 1200) {
+        for(let i = 0; i < 3; i++) {
+            index = index > 2 ? 2 : index;
+            controlDiv.innerHTML += `
+                ${i === index ? `<div class="control active" data-target='${i}'></div>` : `<div class='control' data-target='${i}'></div>`}
+                `;
+        }
+    } else if(window.innerWidth >= 992) {
+        for(let i = 0; i < 4; i++) {
+            index = index > 3 ? 3 : index;
+            controlDiv.innerHTML += `
+                ${i === index ? `<div class="control active" data-target='${i}'></div>` : `<div class='control' data-target='${i}'></div>`}
+                `;
+        }
+    } else if(window.innerWidth >= 768) {
+        for(let i = 0; i < 5; i++) {
+            index = index > 4 ? 4 : index;
+            controlDiv.innerHTML += `
+                ${i === index ? `<div class="control active" data-target='${i}'></div>` : `<div class='control' data-target='${i}'></div>`}
+                `;
+        }
+    } else {
+        for(let i = 0; i < 6; i++) {
+            index = index > 5 ? 5 : index;
+            controlDiv.innerHTML += `
+                ${i === index ? `<div class="control active" data-target='${i}'></div>` : `<div class='control' data-target='${i}'></div>`}
+                `;
+        }
+    }
+}
+
+function slider(arrayPiatti,menuWrapper, modalWrapper) {
+    const next = document.querySelector('#next');
+    const prev = document.querySelector('#prev');
+    const controlDiv = document.querySelector('.control-div');
+    let active = 0;
+    let leftTransform = 0;
+    
+    for(let i = 4; i < 28; i = i + 4) {
+        let placerholder = document.createElement('div');
+            placerholder.classList = 'myCardContainer';
+            placerholder.setAttribute('data-target', i / 4 -1 )
+            let modale = document.createElement('div');
+            let alle = document.createElement('div');
+            menuWrapper.appendChild(placerholder);
+            modalWrapper.appendChild(alle);
+            modalWrapper.appendChild(modale);
+
+            placerholder.innerHTML = arrayPiatti[i].ritornaCard();
+            alle.innerHTML = arrayPiatti[i].modalAllergeni();
+            modale.innerHTML = arrayPiatti[i].creaModal();
+
+            modale.children[0].addEventListener('shown.bs.modal', () => {
+                modale.children[0].removeAttribute('inert');
+                modale.children[0].removeAttribute('aria-hidden');
+            });
+
+            alle.children[0].addEventListener('shown.bs.modal', () => {
+                alle.children[0].removeAttribute('inert');
+                alle.children[0].removeAttribute('aria-hidden');
+            });
+
+            modale.children[0].addEventListener('hidden.bs.modal', () => {
+                modale.children[0].setAttribute('inert','');
+                modale.children[0].removeAttribute('aria-hidden');
+            });
+
+            alle.children[0].addEventListener('hidden.bs.modal', () => {
+                alle.children[0].setAttribute('inert','');
+                alle.children[0].removeAttribute('aria-hidden');
+            });
+    }
+
+    
+    generateControl(controlDiv);
+    let allControls = document.querySelectorAll('.control-div .control');
+
+    Array.from(allControls).map(elem => elem.addEventListener('click', () => {
+        active = parseInt(elem.getAttribute('data-target'));
+        allControls.forEach(elem => elem.classList.remove('active'));
+        allControls[active].classList.add('active');
+        leftTransform = -(((16 * 18) * 1) * active);
+        menuWrapper.style.transform = `translateX(${leftTransform}px)`;
+    }))
+
+    window.addEventListener('resize', () => {
+            generateControl(controlDiv)
+            allControls = document.querySelectorAll('.control-div .control');
+            Array.from(allControls).map(elem => elem.addEventListener('click', () => {
+            active = parseInt(elem.getAttribute('data-target'));
+            allControls.forEach(elem => elem.classList.remove('active'));
+            allControls[active].classList.add('active');
+            leftTransform = -(((16 * 18) * 1) * active);
+            menuWrapper.style.transform = `translateX(${leftTransform}px)`;
+        }))
+    })
+    /* const count = document.querySelectorAll('.slider-container .myCardContainer'); */
+
+    next.addEventListener('click', () => {
+        allControls = document.querySelectorAll('.control-div .control');
+        active = active > allControls.length - 2 ? 0 : active + 1;
+        allControls.forEach(elem => elem.classList.remove('active'));
+        allControls[active].classList.add('active');
+        leftTransform = -(((16 * 18) * 1) * active);
+        menuWrapper.style.transform = `translateX(${leftTransform}px)`;
+    });
+    
+    prev.addEventListener('click', () => {
+        allControls = document.querySelectorAll('.control-div .control');
+        active = active > allControls.length ? allControls.length - 1 : active;
+        active = active <= 0 ? allControls.length - 1 : active - 1;
+        allControls.forEach(elem => elem.classList.remove('active'));
+        allControls[active].classList.add('active');
+        leftTransform = -(((16 * 18) * 1) * active);
+        menuWrapper.style.transform = `translateX(${leftTransform}px)`;
+    });
+}
+
+function createOrder(id, dish, quantity, allergens = []) {
+    return {
+        id,
+        dish,
+        quantity,
+        allergens,
+
+    }
+}
+
+function ordersDatabase() {
+    return {
+        orders: JSON.parse(localStorage.getItem('ORDERS')) || [],
+        addOrder: function(order) {
+            this.orders.push(order);
+            localStorage.setItem('ORDERS', JSON.stringify(this.orders))
+        },
+        removeOrder: function(order) {
+            this.orders = this.orders.filter(o => o != order)
+            localStorage.setItem('ORDERS', JSON.stringify(this.orders))
+        },
+        getOrder: function(order) {
+            return this.orders.find(o => o === order);
+        },
+        setAllergens: function(order, al) {
+            this.orders = this.orders.map(o => {
+            if(o === order) {
+                o.allergens = al;
+            }
+            });
+            localStorage.setItem('ORDERS', JSON.stringify(this.orders))
+        }
+
+    }
+
 }
 
 function creaCard(id, nome, ingredienti, foto, prezzo, piccante, allergeni, categoria, favorite) {
@@ -667,7 +815,8 @@ function databaseUsers() {
             localStorage.setItem('USERS', JSON.stringify(this.users));
         },
         getLogged: function() {
-            return this.users.find(user => user.logged === true);
+            /* return this.users.find(user => user.email === email && user.logged === true ); */
+            return this.users.find(user => user.logged === true );
         }
     }
 }
@@ -920,23 +1069,27 @@ function main() {
             logout(usersList);
             heroFoodSlider(arrayPiatti, homeModalWrapper);
             quantifier();
-            addFavorite(myWishlist, arrayPiatti);
+            addFavorite(myWishlist, arrayPiatti, usersList);
             break;
         
         case 'menu': 
             /* createMarquee(); */
             headerTransform(50);
+            headerDropdown(usersList);
+            logout(usersList);
             generaCard(arrayPiatti,menuWrapper,modalWrapper);
             filtraCard(urlCategoria);
             eventoFiltro();
             quantifier();
-            addFavorite(myWishlist, arrayPiatti);
+            addFavorite(myWishlist, arrayPiatti, usersList);
             break;
 
         case 'preferiti': 
             headerTransform(100);
+            headerDropdown(usersList);
+            logout(usersList);
             myWishlist.displayDish();
-            addFavorite(myWishlist, arrayPiatti);
+            addFavorite(myWishlist, arrayPiatti, usersList);
             emptyWishlist(myWishlist);
             break;
 
@@ -962,6 +1115,14 @@ function main() {
             document.querySelector(`#recupera-email`).addEventListener('input', () => checkEmail('recupera'));
             document.querySelector(`#recupera-check`).addEventListener('change', () => checkPrivacy('recupera'));
             document.querySelector('#recupera-button').addEventListener('click', () => controllaLogin('recupera', usersList));
+            break;
+
+        case 'carrello': 
+            headerTransform(100);
+            headerDropdown(usersList);
+            logout(usersList);
+            slider(arrayPiatti, document.querySelector('.slider-container'), document.querySelector('.modal-wrapper'))
+            quantifier();
             break;
 
         default:
