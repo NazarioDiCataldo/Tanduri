@@ -51,15 +51,8 @@
                           <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="menu.html">Menù</a>
                         </li>
                         <li class="nav-item">
-                          <div class="dropdown">
-                            <button type="button" class="nav-link py-3 px-1 bi bi-person text-primary icon-size dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"></button>
-                            <ul class="dropdown-menu border-0">
-                              <li class="default"><a class="btn btn-link px-3 py-1" href="accedi.html">Accedi</a></li>
-                              <li class="default"><a class="btn btn-link px-3 py-1" href="registrati.html">Registrati</a></li>
-                              <li class="logged"><button class="btn btn-link px-3 py-1 logout-button" type="button" id="">Logout</button></li>
-                            </ul>
-                          </div>
-                        </li>
+                            <a class="nav-link text-primary fs-2 text-center" aria-current="page" href="preferiti.html">Preferiti</a>
+                          </li>
                       </ul>
                     </div>
                   </div>
@@ -96,51 +89,100 @@
         </div>
     </header>
 
-    <section class="container-fluid px-md-0 my-6">
+    <section class="container-fluid px-0 my-6">
         <div class="container px-0 position-relative">
-            <div class="row mx-0 cart-full">
-                <div class="col-12 col-lg-6 px-0 pe-lg-3">
-                    <h1 class="fs-2 text-primary mb-5">Il tuo carrello</h1>
-                    <form action="#" method="get">
-                        <div class="select-date">
-                            <p class="text-primary fs-3 mb-3">Orario di ritiro</p>
-                            <p>Quando passerai a ritirare l'ordine?</p>
-                            <div class="w-100 radio-container d-flex flex-column flex-xl-row gap-4 mb-5" id="select-date-div">
-                                <label for="early" class="button-date p-3 flex-grow-1 rounded-3 d-flex justify-content-between"> 
-                                    <div class="d-flex flex-column gap-2">
-                                        <span class="fw-medium text-black">Entro 10 - 20 min</span>
-                                        <span class="text-small text-dark">Il prima possibile</span>
-                                    </div>
-                                    <input type="radio" name="select-date" id="early">
-                                </label>
-                                <label for="later" class="button-date p-3 flex-grow-1 rounded-3 d-flex justify-content-between"> 
-                                    <div class="d-flex flex-column gap-2">
-                                        <span class="fw-medium text-black">Programma Orario</span>
-                                        <input type="datetime-local">
-                                    </div>
-                                    <input type="radio" name="select-date" id="later">
-                                </label>
+            <div class="cart-full">
+                <form class="row mx-0">
+                    <div class="col-12 col-lg-6 px-3 px-md-0 pe-lg-3">
+                        <h1 class="fs-2 text-primary mb-5">Il tuo carrello</h1>
+                            <div class="select-date">
+                                <p class="text-primary fs-3 mb-3">Orario di ritiro</p>
+                                <p>Quando passerai a ritirare l'ordine?</p>
+                                <div class="w-100 radio-container d-flex flex-column flex-xl-row gap-5 mb-5" id="select-date-div">
+                                    <label for="early" class="button-date p-3 flex-grow-1 rounded-3 d-flex justify-content-between align-items-center"> 
+                                        <div class="d-flex flex-column gap-2">
+                                            <span class="fw-medium text-black">Entro 10 - 20 min</span>
+                                            <span class="text-small text-dark">Il prima possibile</span>
+                                        </div>
+                                        <input type="radio" name="select-date" id="early">
+                                    </label>
+                                    <label for="later" class="button-date p-3 flex-grow-1 rounded-3 d-flex justify-content-between align-items-center"> 
+                                        <div class="d-flex flex-column gap-2">
+                                            <span class="fw-medium text-black">Programma Orario</span>
+                                            <input type="datetime-local" class="text-dark text-small">
+                                        </div>
+                                        <input type="radio" name="select-date" id="later">
+                                    </label>
+                                    <p class="mb-0 position-absolute"></p>
+                                </div>
+                                <div class="mb-5 w-100 px-0" id="carrello-telefono-div">
+                                    <label for="carrello-telefono" class="form-label">Telefono <span class="text-primary">*</span></label>
+                                    <input type="text" class="form-control" id="carrello-telefono" placeholder="+390123456789">
+                                    <p class="mb-0 position-absolute"></p>
+                                </div>
+                                <div class="form-check mb-5" id="carrello-check-div">
+                                    <input class="form-check-input" type="checkbox" id="carrello-check">
+                                    <label class="form-check-label text-small" for="carrello-check">
+                                        Ho preso visione della <a href="#" class="btn btn-link text-small">Privacy Policy</a> <span class="text-primary">*</span>
+                                    </label>
+                                    <p class="mb-0"></p>
+                                </div>
                             </div>
-                            <div class="mb-5 w-100 px-0" id="carrello-telefono-div">
-                                <label for="carrello-telefono" class="form-label">Telefono <span class="text-primary">*</span></label>
-                                <input type="text" class="form-control" id="carrello-telefono" placeholder="+390123456789">
-                                <p class="mb-0"></p>
+                            <div class="select-payment">
+                                <p class="text-primary fs-3 mb-3">Metodo di pagamento</p>
+                                <div class="w-100 radio-container d-flex flex-column gap-5 mb-5" id="select-pay-div">
+                                    <label for="mastercard" class="button-pay p-3 flex-grow-1 rounded-3 d-flex justify-content-between align-items-center"> 
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <img src="img/mastercard.svg" alt="Logo Mastercard">
+                                            <div class="d-flex flex-column gap-2">
+                                                <span class="fw-medium text-black">Mastercard **** 4567</span>
+                                                <span class="text-small text-dark">Scadenza: 02/26</span>
+                                            </div>
+                                        </div>
+                                        <input type="radio" name="select-pay" id="mastercard">
+                                        <p class="mb-0"></p>
+                                    </label>
+                                    <label for="cashier" class="button-pay p-3 flex-grow-1 rounded-3 d-flex justify-content-between align-items-center"> 
+                                        <div class="d-flex gap-3 align-items-center">
+                                            <img src="img/cashier.svg" alt="Logo Mastercard">
+                                            <div class="d-flex flex-column gap-2">
+                                                <span class="fw-medium text-black">Paga al ritiro</span>
+                                                <span class="text-small text-dark"></span>
+                                            </div>
+                                        </div>
+                                        <input type="radio" name="select-pay" id="cashier">
+                                    </label>
+                                    <p class="mb-0"></p>
+                                </div>
                             </div>
-                            <div class="form-check mb-5" id="carrello-check-div">
-                                <input class="form-check-input" type="checkbox" id="carrello-check">
-                                <label class="form-check-label text-small" for="carrello-check">
-                                    Ho preso visione della <a href="#" class="btn btn-link text-small">Privacy Policy</a> <span class="text-primary">*</span>
-                                </label>
-                                <p class="mb-0"></p>
+                    </div>
+                    <div class="col-12 col-lg-6 px-0 ps-lg-3 recap-container">
+                        <div class="recap p-3 bg-secondary-subtle position-sticky rounded-3 ">
+                            <p class="text-primary fs-3 border-bottom border-black">Riepilogo ordine</p>
+                            <div class="card-wrapper mb-4 d-flex flex-column gap-3">
+    
                             </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="col-12 col-lg-6 px-0 ps-lg-3">
-
-                </div>
-            </div>  
-            <div class="col-9 card-empty mx-auto">
+                            <div class="price-container mb-3">
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span class="text-large fw-medium">Totale</span>
+                                    <span class="text-extra-large fw-medium text-black price"></span>
+                                </div>
+                                <button type="submit" href="menu.html" class="btn btn-primary w-100">Effettua pagamento</button>
+                            </div>
+                            <div class="payment-methods">
+                                <p class="text-primary fs-5">Metodi di pagamento accettati</p>
+                                <div class="d-flex gap-3">
+                                    <img src="img/american.svg" alt="Logo di American Express">
+                                    <img src="img/visa.svg" alt="Logo di Visa">
+                                    <img src="img/paypal.svg" alt="Logo di PayPal">
+                                    <img src="img/master.svg" alt="Logo di MasterCard">
+                                </div>
+                            </div>
+                        </div>             
+                    </div>
+                </form>  
+            </div>
+            <div class="col-9 cart-empty mx-auto">
                 <div class="w-100 d-flex flex-column align-items-center">
                     <img src="img/dish.svg" class="dish-icon m-3" alt="Illustrazione vettoriale di un piatto vuoto">
                     <p class="text-primary fs-4 text-center">Ops..non hai ancora scelto nessun piatto</p>
@@ -187,6 +229,23 @@
         </div>
       </div>
     </div>
+
+    <div class="modal fade" id="infoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="infoModalLabel">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <p class="modal-title fs-5 text-primary" id="infoModalLabel">Ordine andatp</p>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p></p>
+            </div>
+            <div class="modal-footer border-0 bg-secondary">
+              <a href="index.html" class="btn btn-primary flex-grow-1 flex-lg-grow-0 float-end">Torna alla home</a>
+            </div>
+          </div>
+        </div>
+      </div>
 
     <footer class="container-fluid px-md-0 py-3 bg-dark">
         <div class="container px-0 d-flex flex-wrap gap-3 justify-content-between text-light">

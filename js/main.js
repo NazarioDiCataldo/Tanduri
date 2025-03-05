@@ -48,6 +48,22 @@ function headerDropdown(data) {
     }
 }
 
+function badgeCounter(ordersList) {
+    const cartIcon = document.querySelectorAll('.bi-basket3');
+    cartIcon.forEach(elem => {
+        elem.classList.add('position-relative'); 
+        if(ordersList.orders.length > 0) {
+            /* let spanTag = document. */
+            elem.innerHTML = `
+            <span class="position-absolute top-30 start-90 translate-middle badge rounded-circle bg-primary fw-normal text-extra-small">
+                ${ordersList.getTotalQuantity()}
+            </span>`
+        } else {
+            elem.innerHTML = ``
+        }
+    });
+}
+
 function logout(usersList) {
     const logoutBtn = document.querySelectorAll('.logout-button'); 
 
@@ -212,6 +228,117 @@ function addFavorite(myWishlist, arrayPiatti, usersList) {
 
 }
 
+function addOrder(arrayPiatti, ordersList, id = '') {
+    const btnList = document.querySelectorAll(`.modal button[type='submit']`);
+    btnList.forEach(elem => {
+        elem.addEventListener('click', (e) => {
+            e.preventDefault();
+            let btnId = parseInt(elem.id.split('-').pop());
+            let display = document.querySelector(`#Modal${btnId} .display`);
+            let allergensActive = document.querySelectorAll(`#Modal${btnId} .allergens-check input:checked`);
+            let allergens = [];
+            allergensActive.forEach(elem => {
+                allergens.push(elem.getAttribute('data-allergene'));
+            })
+
+            let newOrder = createOrder(0, arrayPiatti[btnId - 1], parseInt(display.textContent), allergens);
+            ordersList.addOrder(newOrder);
+            if(id === 'carrello') {
+                controllaOrdini(ordersList);
+                displayOrder(ordersList);
+            }
+            badgeCounter(ordersList)
+        })
+    })
+}
+
+function displayOrder(ordersList) {
+    const priceText = document.querySelector('.price-container .price');
+    const orderWrapper = document.querySelector('.card-wrapper');
+    orderWrapper.innerHTML = '';
+    ordersList.setId();
+    
+    ordersList.orders.forEach(elem => {
+        let placerholder = document.createElement('div');
+        placerholder.classList = 'myOrder';
+        orderWrapper.append(placerholder);
+
+        let restoredOrder = createOrder(elem.id, elem.dish, elem.quantity, elem.allergens);
+        placerholder.innerHTML += restoredOrder.renderOrder();
+    });
+    priceText.textContent = ordersList.getTotalPrice();
+    quantifierOrder(ordersList)
+}
+
+function quantifierOrder(orderList) {
+    const orderWrapper = document.querySelector('.card-wrapper');
+    let btnListPlus = document.querySelectorAll('.btn-plus');
+    const price = document.querySelectorAll('.price-text')
+    let displayList = document.querySelectorAll('.display');
+    let btnListMinus = document.querySelectorAll('.btn-minus');
+    const priceContainer = document.querySelector('.price-container .price');
+
+    btnListPlus.forEach(elem => elem.replaceWith(elem.cloneNode(true)));
+    btnListMinus.forEach(elem => elem.replaceWith(elem.cloneNode(true)));
+
+    btnListPlus = orderWrapper.querySelectorAll('.btn-plus');
+    btnListMinus = orderWrapper.querySelectorAll('.btn-minus');
+    
+    btnListPlus.forEach((elem, i) => {
+        elem.addEventListener('click', () => {
+            let quantity = parseInt(displayList[i].textContent);
+            let priceText = parseFloat(orderList.orders[i].dish.prezzo);
+            if(quantity < 20) {
+                if(quantity === 1) {
+                    btnListMinus[i].children[0].classList.add('bi-dash-lg');
+                    btnListMinus[i].children[0].classList.remove('bi-trash');  
+                } 
+
+                quantity += 1;
+                displayList[i].textContent = quantity;
+                price[i].textContent = `${(priceText * quantity).toFixed(2)} €`;
+                orderList.setQuantity(i, quantity);
+                priceContainer.textContent = orderList.getTotalPrice();
+
+                if(quantity === 20) {
+                    elem.setAttribute('disabled', '');
+                }
+            }
+            controllaOrdini(orderList)
+            badgeCounter(orderList); 
+        })
+    })
+
+    btnListMinus.forEach((elem, i) => {
+        elem.addEventListener('click', () => {
+            let quantity = parseInt(displayList[i].textContent);
+            let priceText = parseFloat(orderList.orders[i].dish.prezzo);
+            if(quantity === 1) {
+                orderList.removeOrder(orderList.orders[i]);
+                controllaOrdini(orderList);
+                displayOrder(orderList);
+                priceContainer.textContent = orderList.getTotalPrice();
+
+            } else if(quantity < 20) {
+                quantity--;
+                displayList[i].textContent = quantity;
+                price[i].textContent = `${(priceText * quantity).toFixed(2)} €`;
+                elem.removeAttribute('disabled');
+                elem.children[0].classList.add('bi-dash-lg');
+                elem.children[0].classList.remove('bi-trash');
+                orderList.setQuantity(i, quantity);
+                priceContainer.textContent = orderList.getTotalPrice();
+                if(quantity === 1) {
+                    elem.children[0].classList.remove('bi-dash-lg');
+                    elem.children[0].classList.add('bi-trash');
+                }
+            } 
+            controllaOrdini(orderList)
+            badgeCounter(orderList);
+        })
+    })
+}
+
 function allergeniModal(i) {
     let checkList = '';
 
@@ -251,9 +378,9 @@ function foodModal(i) {
     let checkList = '';
 
     i.allergeni.forEach(p => {
-        checkList += `<div class="check-div d-flex justify-content-between">
-                        <label for="${p.nome + i.id}">${p.nome}</label>
-                        <input type="checkbox" value="" id="${p.nome + i.id}">
+        checkList += `<div class="check-div d-flex justify-content-between allergens-check">
+                        <label for="${p.id + i.id}">${p.nome}</label>
+                        <input type="checkbox" value="" id="${p.id + '-'+ i.id}" data-allergene='${p.nome}'>
                     </div>`;
     });
 
@@ -293,7 +420,7 @@ function foodModal(i) {
                 ${!i.favorite 
                 ? `<button type="button" class="favorite-btn btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0" data-id="Favorite-${i.id}">Salva nei preferiti<i class="bi bi-heart"></i></button>` 
                 : `<button type="button" class="favorite-btn btn btn-outline-primary flex-grow-1 d-flex gap-1 justify-content-center order-1 order-md-0" data-id="Favorite-${i.id}">Rimuovi dai preferiti<i class="bi bi-heart-fill"></i></button>`}
-                <button type="submit" class="btn btn-primary flex-grow-1 order-0 order-md-1" data-bs-dismiss="modal">Aggiungi all'ordine <span>${i.prezzo}</span></button>
+                <button type="submit" class="btn btn-primary flex-grow-1 order-0 order-md-1" data-bs-dismiss="modal" id='Add-${i.id}'>Aggiungi all'ordine <span>${i.prezzo}</span></button>
             </div>
             </d>
         </div>
@@ -303,15 +430,16 @@ function foodModal(i) {
 }
 
 function quantifier() {
-    const btnMinus = document.querySelectorAll('.range-quantity .btn-minus');
-    const btnPlus = document.querySelectorAll('.range-quantity .btn-plus');
-    const display = document.querySelectorAll('.range-quantity .display');
+    let btnMinus = document.querySelectorAll('.modal .range-quantity .btn-minus');
+    let btnPlus = document.querySelectorAll('.modal .range-quantity .btn-plus');
+    let display = document.querySelectorAll('.modal .range-quantity .display');
     const btnPrimary = document.querySelectorAll(".modal button[type='submit'] span");
     const allClose = document.querySelectorAll('.modal .btn-close');
-    
+
+
     btnPlus.forEach((btn, i) => {
-        const basePrice = parseFloat(btnPrimary[i].textContent.split(' ').shift()); // Valore fisso
-    
+        const basePrice = parseFloat(btnPrimary[i].textContent.split(' ').shift()); 
+        
         btn.addEventListener('click', () => {
             let currentValue = parseInt(display[i].textContent);
     
@@ -332,7 +460,7 @@ function quantifier() {
     
     btnMinus.forEach((btn, i) => {
         const basePrice = parseFloat(btnPrimary[i].textContent.split(' ').shift()); // Valore fisso
-    
+        
         btn.addEventListener('click', () => {
             let currentValue = parseInt(display[i].textContent);
     
@@ -361,6 +489,7 @@ function quantifier() {
             });
         });
     });
+
 }
 
 function runSlider(active, leftTransform, foodSlider, arrayPiattiThumb) {
@@ -622,29 +751,59 @@ function slider(arrayPiatti,menuWrapper, modalWrapper) {
     });
 }
 
-function createOrder(id, dish, quantity, allergens = []) {
+function createOrder(id = 0, dish, quantity, allergens = []) {
     return {
         id,
         dish,
         quantity,
         allergens,
-
+        get price() {
+            return (parseFloat(this.dish.prezzo.split(' ').shift()) * this.quantity).toFixed(2);
+        },
+        get basePrice() {
+            return parseFloat(this.dish.prezzo.split(' ').shift());
+        },
+        renderOrder: function() {
+            return `
+                            <div class="d-flex gap-3 card-order align-items-center">
+                                <img src="${this.dish.foto}" class="rounded-circle" alt="${this.dish.nome}">
+                                <div class="d-flex flex-column gap-2 w-100">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fs-6 text-primary">${this.dish.nome}</span>
+                                        <span class="text-black fw-medium price-text">${this.price} €</span>
+                                    </div>
+                                    <div class=" text-small">
+                                        <span class="text-black fw-medium">Allergeni rimossi: </span>
+                                        <span class="text-black opacity-75">${this.allergens}</span>
+                                    </div>
+                                    <div class="range-quantity d-flex gap-2 align-items-center">
+                                        ${this.quantity > 1 ? `<button type='button' class="btn btn-outline-primary rounded-circle btn-minus py-0 px-1"><i class="bi bi-dash-lg"></i></button>`: `<button type='button' class="btn btn-outline-primary rounded-circle btn-minus py-0 px-1"><i class="bi bi-trash"></i></button>`}
+                                        <span class="fw-medium text-small display">${this.quantity}</span>
+                                        <button type='button' class="btn btn-outline-primary rounded-circle btn-plus py-0 px-1"><i class="bi bi-plus-lg"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+            `; 
+        }
     }
 }
 
 function ordersDatabase() {
     return {
         orders: JSON.parse(localStorage.getItem('ORDERS')) || [],
-        addOrder: function(order) {
-            this.orders.push(order);
-            localStorage.setItem('ORDERS', JSON.stringify(this.orders))
-        },
         removeOrder: function(order) {
             this.orders = this.orders.filter(o => o != order)
             localStorage.setItem('ORDERS', JSON.stringify(this.orders))
         },
         getOrder: function(order) {
             return this.orders.find(o => o === order);
+        },
+        getTotalPrice: function() {
+            let price = 0; 
+            this.orders.forEach(order => {
+                price += order.basePrice * order.quantity
+            });
+            return `${parseFloat(price).toFixed(2)} €`;
         },
         setAllergens: function(order, al) {
             this.orders = this.orders.map(o => {
@@ -653,8 +812,41 @@ function ordersDatabase() {
             }
             });
             localStorage.setItem('ORDERS', JSON.stringify(this.orders))
-        }
+        },
+        setId: function() {
+            this.orders.forEach((elem, i) => {
+                elem.id = i;
+            })
+            localStorage.setItem('ORDERS', JSON.stringify(this.orders))
+        },
+        addOrder: function(order) {
+            let existingOrder = this.orders.find(o => {
+                return order.id === o.id && JSON.stringify(order.allergens) === JSON.stringify(o.allergens)});
 
+            if(existingOrder) {
+                existingOrder.quantity += order.quantity;
+            } else {
+                this.orders.push(order);
+            }
+            localStorage.setItem('ORDERS', JSON.stringify(this.orders))
+        },
+        setQuantity: function(index, newQuantity) {
+            this.orders.forEach((order) => {
+                if(order.id === index) {
+                    order.quantity = newQuantity;
+                    return;
+                }
+            })
+            localStorage.setItem('ORDERS', JSON.stringify(this.orders))
+        },
+        getTotalQuantity: function() {
+            let sum = 0;
+            this.orders.forEach(order => {
+                sum += order.quantity;
+            });
+            return sum;
+        }
+        
     }
 
 }
@@ -889,7 +1081,6 @@ function checkTelefono(id) {
     };
 }
 
-
 function checkEmail(id) {
     let emailInputDiv = document.querySelector(`#${id}-email-div`);
     let emailInput = document.querySelector(`#${id}-email`);
@@ -945,7 +1136,6 @@ function checkPassword(id) {
 
 function checkPrivacy(id) {
     const checkInputDiv = document.querySelector(`#${id}-check-div`)
-    const checkInput = document.querySelector(`#${id}-check`);
     const checkedInput = document.querySelectorAll(`#${id}-check:checked`);
     const pErrore = document.querySelector(`#${id}-check-div p`)
     let checkFlag = false;
@@ -964,8 +1154,6 @@ function checkPrivacy(id) {
 
 function controllaLogin(id, data) {
     const myModal = new bootstrap.Modal(document.getElementById("infoModal"));
-
-
     if(id === 'accedi') {
         if(checkEmail(id).flag && checkPassword(id).flag && checkPrivacy(id)) {
             if(data.users.some(u => u.email === checkEmail(id).value && u.password === checkPassword(id).value)) {
@@ -1044,6 +1232,105 @@ function controllaLogin(id, data) {
     }
 }
 
+function checkDate(name) {
+    const checkDiv = document.querySelector(`#select-${name}-div`)
+    let pErrore = document.querySelector(`#select-${name}-div p`)
+
+    const dateInput = document.querySelector("#select-date-div input[type='datetime-local']");
+    let dateTime = dateInput.value.split('T') || '';
+    let dateUser = dateTime[0].split('-') || '';
+    let timeUser = dateTime[1].split(':') || '';
+    let myDate = new Date(dateUser[0], dateUser[1] -1, dateUser[2], timeUser[0], timeUser[1]);
+    let currentDate = new Date;
+    
+    // Verifica che l'anno dell'utente non sia superiore all'anno corrente
+        if (myDate.getFullYear() > currentDate.getFullYear()) {
+            checkFlag = false;
+            pErrore.textContent = 'Anno non valido';
+            checkDiv.classList.add('input-errato');
+        }
+        // Verifica che la data non sia più di una settimana in avanti
+        else if (myDate.getTime() > currentDate.getTime() + 7 * 24 * 60 * 60 * 1000) {
+            checkFlag = false;
+            pErrore.textContent = 'Il ritiro non può essere oltre una settimana';
+            checkDiv.classList.add('input-errato');
+        }
+        // Verifica che l'orario sia tra le 08:00 e le 23:00
+        else if (myDate.getHours() < 8 || myDate.getHours() >= 23) {
+            checkFlag = false;
+            pErrore.textContent = 'Il ritiro deve essere tra le 08:00 e le 23:00';
+            checkDiv.classList.add('input-errato');
+        }
+        // Se tutte le condizioni sono verificate, la prenotazione è valida
+        else if (currentDate.getTime() < myDate.getTime()) {
+            checkFlag = true;
+            pErrore.textContent = '';
+            checkDiv.classList.remove('input-errato');
+        } else {
+            checkFlag = false;
+            pErrore.textContent = 'Data non valida';
+            checkDiv.classList.add('input-errato');
+        }
+
+}
+
+function controllaRadio(name) {
+    const checkDiv = document.querySelector(`#select-${name}-div`)
+    const checked = document.querySelectorAll(`#select-${name}-div input[type='radio']:checked`)
+    const pErrore = document.querySelector(`#select-${name}-div p`)
+    let checkFlag = false;
+
+    if(checked.length > 0) {
+        if(checked[0].id === 'later'){
+            checkDate(name);
+        } else {
+            checkFlag = true;
+            pErrore.textContent = '';
+            checkDiv.classList.remove('input-errato');
+        }
+    } else {
+        pErrore.textContent = 'Il campo è obbligatorio';
+        checkDiv.classList.add('input-errato')
+    }
+    
+    return checkFlag;
+}
+
+function controllaPagamento(ordersList) {
+    const myModal = new bootstrap.Modal(document.getElementById("infoModal"));
+
+    if(checkTelefono('carrello').flag && controllaRadio('pay') && controllaRadio('date') && checkPrivacy('carrello')) {
+        myModal.show();
+        ordersList.orders = [];
+        localStorage.setItem('ORDERS', JSON.stringify(ordersList.orders));
+        controllaOrdini(ordersList)
+        document.querySelector('.card-wrapper').innerHTML = '';
+    } else {
+        checkTelefono('carrello');
+        controllaRadio('pay');
+        controllaRadio('date');
+        checkPrivacy('carrello');
+    }
+
+}
+
+function controllaOrdini(ordersList) {
+    const cartFull = document.querySelector('.cart-full');
+    const cartEmpty = document.querySelector('.cart-empty') 
+    if(ordersList.orders.length > 0) {
+        cartEmpty.style.display = 'none';
+        cartFull.style.display = 'block';
+        document.querySelector('.cart-full h1').textContent = `Il tuo carrello (${ordersList.getTotalQuantity()})`
+    } else {
+        cartEmpty.style.display = 'block';
+        cartFull.style.display = 'none';
+    }
+
+    document.body.scrollTop = 0; 
+    document.documentElement.scrollTop = 0;
+    document.querySelector('.header').style.transform = `translateY(0%)`;
+}
+
 function main() {
     let pointer =  document.body.id;
     const homeModalWrapper = document.querySelector('#home .modal-wrapper');
@@ -1053,44 +1340,48 @@ function main() {
     
     let myWishlist = wishlist();
     let usersList = databaseUsers();
+    let ordersList = ordersDatabase();
     
     let arrayPiatti = piatti
         .map(piatto => {
             return creaCard(piatto.id, piatto.nome, piatto.ingredienti, piatto.foto, piatto.prezzo, piatto.piccante, piatto.allergeni, piatto.categoria, myWishlist.isFavorite(piatto))
         });
 
-    
-
     switch (pointer) {
         case 'home': 
             createMarquee();
             headerTransform(window.innerHeight);
             headerDropdown(usersList);
+            badgeCounter(ordersList);
             logout(usersList);
             heroFoodSlider(arrayPiatti, homeModalWrapper);
             quantifier();
             addFavorite(myWishlist, arrayPiatti, usersList);
+            addOrder(arrayPiatti, ordersList);
             break;
         
         case 'menu': 
-            /* createMarquee(); */
             headerTransform(50);
             headerDropdown(usersList);
+            badgeCounter(ordersList);
             logout(usersList);
             generaCard(arrayPiatti,menuWrapper,modalWrapper);
             filtraCard(urlCategoria);
             eventoFiltro();
             quantifier();
             addFavorite(myWishlist, arrayPiatti, usersList);
+            addOrder(arrayPiatti, ordersList);
             break;
 
         case 'preferiti': 
             headerTransform(100);
             headerDropdown(usersList);
+            badgeCounter(ordersList);
             logout(usersList);
             myWishlist.displayDish();
             addFavorite(myWishlist, arrayPiatti, usersList);
             emptyWishlist(myWishlist);
+            addOrder(arrayPiatti, ordersList);
             break;
 
         case 'accedi': 
@@ -1120,9 +1411,22 @@ function main() {
         case 'carrello': 
             headerTransform(100);
             headerDropdown(usersList);
+            badgeCounter(ordersList);
             logout(usersList);
             slider(arrayPiatti, document.querySelector('.slider-container'), document.querySelector('.modal-wrapper'))
             quantifier();
+            addOrder(arrayPiatti, ordersList, 'carrello');
+            displayOrder(ordersList);
+            quantifierOrder(ordersList);
+            document.querySelectorAll(`#select-date-div input[type='radio']`).forEach(elem => elem.addEventListener('change', () => controllaRadio('date')));
+            document.querySelectorAll(`#select-pay-div input[type='radio']`).forEach(elem => elem.addEventListener('change', () => controllaRadio('pay')));
+            document.querySelector(`#carrello-telefono`).addEventListener('input', () => checkTelefono('carrello'));
+            document.querySelector("#select-date-div input[type='datetime-local']").addEventListener('change', () => {checkDate('date')})
+            document.querySelector(`#carrello-check`).addEventListener('change', () => checkPrivacy('carrello'));
+            controllaOrdini(ordersList)
+            document.querySelector(`.cart-full button[type='submit']`).addEventListener('click', (e) => {
+                e.preventDefault();
+                controllaPagamento(ordersList)});
             break;
 
         default:
