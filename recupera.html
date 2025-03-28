@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recupera Password</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K524GMJNGH"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-K524GMJNGH');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -16,7 +24,7 @@
     
     <section class="container-fluid px-0 vh-100 overflow-hidden">
         <div class="row mx-0 h-100 justify-content-center">
-            <div class="col-6 pe-lg-6 d-flex flex-column gap-7">  
+            <div class="col-12 col-lg-6 d-flex flex-column gap-7">  
                 <a href="index.html" class="logo-link d-block mt-3"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
                 <div>
                     <!-- <a href="index.html" class="btn btn-link text-small mb-2"><i class="bi bi-arrow-left-short"></i> Torna indietro</a> -->
@@ -31,13 +39,13 @@
                         <div class="form-check mb-5" id="recupera-check-div">
                             <input class="form-check-input" type="checkbox" id="recupera-check">
                             <label class="form-check-label text-small" for="recupera-check">
-                                Ho preso visione della <a href="#" class="btn btn-link text-small">Privacy Policy</a> <span class="text-primary">*</span>
+                                Ho preso visione della <a href="#" class="btn btn-link text-small text-dark">Privacy Policy</a> <span class="text-primary">*</span>
                             </label>
                             <p class="mb-0"></p>
                         </div>
                         <div class="d-flex flex-column gap-3">
-                            <button type="button" class="btn btn-primary" id="recupera-button">Recupera password</button>
-                            <a href="accedi.html" class="btn btn-link text-small text-start">Esegui l'accesso</a>
+                            <button type="button" class="btn btn-dark text-white" id="recupera-button">Recupera password</button>
+                            <a href="accedi.html" class="btn btn-link text-small text-start text-dark">Esegui l'accesso</a>
                         </div>
                     </form>
                 </div>

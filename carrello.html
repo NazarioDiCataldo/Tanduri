@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carrello</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K524GMJNGH"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-K524GMJNGH');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -19,7 +27,7 @@
                 <a href="index.html" class="logo-link"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
                   <div class="d-flex gap-3">
                     <div class="d-flex d-lg-none align-items-center gap-3">
-                      <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
+                      <li class="nav-item d-none"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
                       <li class="nav-item">
                         <div class="dropdown">
@@ -70,7 +78,7 @@
                       </li>
                     </ul>
                     <div class="navbar-nav align-items-center gap-3">
-                      <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
+                      <li class="nav-item d-none"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
                       <li class="nav-item">
                         <div class="dropdown">
@@ -117,7 +125,7 @@
                                 </div>
                                 <div class="mb-5 w-100 px-0" id="carrello-telefono-div">
                                     <label for="carrello-telefono" class="form-label">Telefono <span class="text-primary">*</span></label>
-                                    <input type="text" class="form-control" id="carrello-telefono" placeholder="+390123456789">
+                                    <input type="text" class="form-control" id="carrello-telefono" placeholder="0123456789">
                                     <p class="mb-0 position-absolute"></p>
                                 </div>
                                 <div class="form-check mb-5" id="carrello-check-div">
@@ -125,7 +133,7 @@
                                     <label class="form-check-label text-small" for="carrello-check">
                                         Ho preso visione della <a href="#" class="btn btn-link text-small">Privacy Policy</a> <span class="text-primary">*</span>
                                     </label>
-                                    <p class="mb-0"></p>
+                                    <p class="mb-0 position-absolute"></p>
                                 </div>
                             </div>
                             <div class="select-payment">
@@ -140,7 +148,7 @@
                                             </div>
                                         </div>
                                         <input type="radio" name="select-pay" id="mastercard">
-                                        <p class="mb-0"></p>
+                                        <p class="mb-0 position-absolute"></p>
                                     </label>
                                     <label for="cashier" class="button-pay p-3 flex-grow-1 rounded-3 d-flex justify-content-between align-items-center"> 
                                         <div class="d-flex gap-3 align-items-center">
@@ -223,26 +231,37 @@
             <p>Per poter salvare i piatti nei preferiti devi registrarti o eseguire l'acceso</p>
           </div>
           <div class="modal-footer border-0 bg-secondary d-flex flex-column flex-lg-row">
-            <a href="registrati.html" class="btn btn-outline-primary flex-grow-1 order-1 order-lg-0">Registrati</a>
-            <a href="accedi.html" class="btn btn-primary flex-grow-1 order-0 order-lg-1">Accedi</a>
+            <a href="registrati.html" class="btn btn-outline-primary flex-grow-1 order-1 order-lg-0 d-block">Registrati</a>
+            <a href="accedi.html" class="btn btn-primary flex-grow-1 order-0 order-lg-1 d-block">Accedi</a>
           </div>
         </div>
       </div>
     </div>
 
     <div class="modal fade" id="infoModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="infoModalLabel">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-dialog-centered">
           <div class="modal-content">
             <div class="modal-header">
-              <p class="modal-title fs-5 text-primary" id="infoModalLabel">Ordine andatp</p>
+              <p class="modal-title fs-5 text-primary" id="infoModalLabel">Grazie per il tuo ordine!</p>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <p></p>
+              <p class="mb-0">Lo stiamo preparando con cura. Ci vediamo presto in ristorante!</p>
             </div>
             <div class="modal-footer border-0 bg-secondary">
-              <a href="index.html" class="btn btn-primary flex-grow-1 flex-lg-grow-0 float-end">Torna alla home</a>
+              <button type="button" class="btn btn-primary flex-grow-1 flex-lg-grow-0 float-end" data-bs-dismiss="modal">Fantastico</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast-container position-fixed p-3">
+        <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="d-flex align-items-center">
+            <div class="toast-body w-100">
+              <span>Piatto</span> aggiunto ai <a href="preferiti.html">Preferiti</a>
+            </div>
+            <button type="button" class="btn-close p-2" data-bs-dismiss="toast" aria-label="Close"></button>
           </div>
         </div>
       </div>

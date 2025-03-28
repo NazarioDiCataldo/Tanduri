@@ -3,6 +3,7 @@ function createMarquee() {
     const marqueDiv = document.querySelector('.top-bar .marquee');
     let index = 0;
     
+    /* Effetto di translate su mobile */
     setInterval(() => {
         index = (index + 1) % marqueDiv.children.length;
         marqueDiv.style.transform = `translateX(-${(index * 100)/2}%)`;
@@ -13,6 +14,7 @@ function createMarquee() {
     const headerDiv = document.querySelector('.header');
 }
 
+/*Se l'utente scroll verso il basso di tot, l'header scompare*/
 function headerTransform(height) {
     let lastScroll = 0;
     const headerDiv = document.querySelector('.header');
@@ -28,6 +30,7 @@ function headerTransform(height) {
     });
 }
 
+/*Se l'utente è loggato vedrà il dropdown del logout, altrimenti il dropdown con accedi/registrati */
 function headerDropdown(data) {
     let toggleDropdown = document.querySelector('.header .bi-person span'); //[0] Offcanvas (Mobile), [1] Desktop 
     let dropdownLogged = document.querySelectorAll('.dropdown-menu .logged');
@@ -35,7 +38,7 @@ function headerDropdown(data) {
 
     if(data.getLogged()) {
         if(window.innerWidth >= 992) {
-            toggleDropdown.textContent = `Ciao, ${data.getLogged().name.split(' ').shift()}`;
+            toggleDropdown.textContent = `Ciao, ${data.getLogged().name.split(' ').shift()}`; /*Si prende il primo nome*/
         }
         dropdownLogged.forEach(elem => elem.style.display = 'block');
         dropdownDefault.forEach(elem => elem.style.display = 'none');
@@ -48,6 +51,7 @@ function headerDropdown(data) {
     }
 }
 
+/*Mostra, qualora ci fossero, il numero di elementi del carrello*/
 function badgeCounter(ordersList) {
     const cartIcon = document.querySelectorAll('.bi-basket3');
     cartIcon.forEach(elem => {
@@ -64,6 +68,7 @@ function badgeCounter(ordersList) {
     });
 }
 
+/*Imposta il lo status di false al logged*/ 
 function logout(usersList) {
     const logoutBtn = document.querySelectorAll('.logout-button'); 
 
@@ -74,6 +79,7 @@ function logout(usersList) {
     }));
 }
 
+/*Crea l'oggetto wishlist*/
 function wishlist() {
     return {
         dishes: JSON.parse(localStorage.getItem('FAVORITES')) || [],
@@ -148,6 +154,7 @@ function wishlist() {
     };
 }
 
+/*Svuota tutta la wishlist*/
 function emptyWishlist(myWishlist){
     const removeFav = document.querySelector('.remove-fav');
     removeFav.addEventListener('click', () => {
@@ -159,28 +166,26 @@ function emptyWishlist(myWishlist){
     }) ;
 }
 
-function modifyToast(dish, btnId) {
+/* Modifica e mostra il toast */
+function modifyToast(dish, page) {
     let toast = document.querySelector('.toast');
 
-    if (!toast) {
-        console.error("Toast non trovato!");
-        return;
-    }
-
-    toast.querySelector('.toast-body').innerHTML = `<span>${dish.nome}</span> aggiunto ai <a href="preferiti.html">Preferiti</a>`;
+    toast.querySelector('.toast-body').innerHTML = `<span>${dish.nome}</span> aggiunto ai <a href="${page}.html">${page.charAt(0).toUpperCase() + page.slice(1)}</a>`;
 
     // Mostra il toast usando Bootstrap
     let bsToast = new bootstrap.Toast(toast);
     bsToast.show();
 }
 
+
+/*Aggiungi il piatto alla wishtlist*/
 function addFavorite(myWishlist, arrayPiatti, usersList) {
     const btnFavorite = document.querySelectorAll('.modal .favorite-btn');
     let modalFavorite = new bootstrap.Modal(document.getElementById("favoriteModal"));
     let count = document.querySelector('#preferiti .count');
 
     btnFavorite.forEach((elem) => {
-        let elemId = elem.getAttribute('data-id').split('-').pop();
+        let elemId = elem.getAttribute('data-id').split('-').pop(); /*Si prende l'id del bottone*/
         elem.addEventListener('click', () => {
             if(usersList.getLogged()) {
                 if(elem.children[0].classList.contains('bi-heart')) {
@@ -191,7 +196,7 @@ function addFavorite(myWishlist, arrayPiatti, usersList) {
                             arrayPiatti[parseInt(elemId)-1].favorite = true;
                             myWishlist.addDish(dish);
                             localStorage.setItem('FAVORITES', JSON.stringify(myWishlist.dishes));
-                            modifyToast(dish, elemId);
+                            modifyToast(dish, 'preferiti');
                         }
                     });
     
@@ -201,7 +206,7 @@ function addFavorite(myWishlist, arrayPiatti, usersList) {
                         myWishlist.displayDish();
                     }
                 } else {
-                    let elemId = elem.getAttribute('data-id').split('-').pop();
+                    let elemId = elem.getAttribute('data-id').split('-').pop(); 
                     elem.innerHTML = `Salva nei preferiti <i class="bi bi-heart"></i>`;
                     arrayPiatti
                     .map(dish => {
@@ -228,6 +233,8 @@ function addFavorite(myWishlist, arrayPiatti, usersList) {
 
 }
 
+
+/*Aggiungi il piatto all'ordine*/
 function addOrder(arrayPiatti, ordersList, id = '') {
     const btnList = document.querySelectorAll(`.modal button[type='submit']`);
     btnList.forEach(elem => {
@@ -246,12 +253,17 @@ function addOrder(arrayPiatti, ordersList, id = '') {
             if(id === 'carrello') {
                 controllaOrdini(ordersList);
                 displayOrder(ordersList);
+                document.body.scrollTop = 0; 
+                document.documentElement.scrollTop = 0;
+                document.querySelector('.header').style.transform = `translateY(0%)`;
             }
+            modifyToast(arrayPiatti[btnId - 1], 'carrello');
             badgeCounter(ordersList)
         })
     })
 }
 
+/*Fa il render degli ordini e crea degli elementi del DOM*/
 function displayOrder(ordersList) {
     const priceText = document.querySelector('.price-container .price');
     const orderWrapper = document.querySelector('.card-wrapper');
@@ -435,7 +447,12 @@ function quantifier() {
     let display = document.querySelectorAll('.modal .range-quantity .display');
     const btnPrimary = document.querySelectorAll(".modal button[type='submit'] span");
     const allClose = document.querySelectorAll('.modal .btn-close');
+    
+    btnPlus.forEach(elem => elem.replaceWith(elem.cloneNode(true)));
+    btnMinus.forEach(elem => elem.replaceWith(elem.cloneNode(true)));
 
+    btnMinus = document.querySelectorAll('.modal .range-quantity .btn-minus');
+    btnPlus = document.querySelectorAll('.modal .range-quantity .btn-plus');
 
     btnPlus.forEach((btn, i) => {
         const basePrice = parseFloat(btnPrimary[i].textContent.split(' ').shift()); 
@@ -620,7 +637,7 @@ function heroFoodSlider(arrayPiatti, homeModalWrapper) {
         runSlider(active, leftTransform, foodSlider, arrayPiattiThumb);
     }
 
-    setInterval(nextClick,2000);
+    setInterval(nextClick,3000);
     
     arrayPiattiThumb.forEach(elem => {
         elem.addEventListener('click', () => {
@@ -773,8 +790,8 @@ function createOrder(id = 0, dish, quantity, allergens = []) {
                                         <span class="text-black fw-medium price-text">${this.price} €</span>
                                     </div>
                                     <div class=" text-small">
-                                        <span class="text-black fw-medium">Allergeni rimossi: </span>
-                                        <span class="text-black opacity-75">${this.allergens}</span>
+                                        ${this.allergens.length > 0 ? `<span class="text-black fw-medium">Allergeni rimossi: </span>
+                                        <span class="text-black opacity-75 fst-italic">${this.allergens}</span>` : `<span></span>`}
                                     </div>
                                     <div class="range-quantity d-flex gap-2 align-items-center">
                                         ${this.quantity > 1 ? `<button type='button' class="btn btn-outline-primary rounded-circle btn-minus py-0 px-1"><i class="bi bi-dash-lg"></i></button>`: `<button type='button' class="btn btn-outline-primary rounded-circle btn-minus py-0 px-1"><i class="bi bi-trash"></i></button>`}
@@ -821,8 +838,9 @@ function ordersDatabase() {
         },
         addOrder: function(order) {
             let existingOrder = this.orders.find(o => {
-                return order.id === o.id && JSON.stringify(order.allergens) === JSON.stringify(o.allergens)});
+                return order.dish.id === o.dish.id && JSON.stringify(order.allergens) === JSON.stringify(o.allergens)});
 
+                console.log(existingOrder, order)
             if(existingOrder) {
                 existingOrder.quantity += order.quantity;
             } else {
@@ -1060,7 +1078,7 @@ function checkTelefono(id) {
     let telefonoInput = document.querySelector(`#${id}-telefono`);
     const pErrore = document.querySelector(`#${id}-telefono-div p`)
     let telefonoFlag = false;
-    let telefonoRegex = /^[+][0-9]{2}[0-9]{10}$/
+    let telefonoRegex = /^[0-9]{1}[0-9]{13}$/
 
     if(telefonoInput.value.trim() == '') {
         pErrore.textContent = 'Il campo non può essere vuoto';
@@ -1170,8 +1188,8 @@ function controllaLogin(id, data) {
                 });
 
             } else {
-                document.querySelector('.modal-title').textContent = `Dati sconosciuti`;
-                document.querySelector('.modal-body p').textContent = `Email e/o password sconosciuta/e.`
+                document.querySelector('.modal-title').textContent = `Dati errati`;
+                document.querySelector('.modal-body p').textContent = `Email e/o password non valida/e.`
                 document.querySelector('.modal-footer').style.display = 'none';
                 myModal.show();
                 return;
@@ -1235,9 +1253,10 @@ function controllaLogin(id, data) {
 function checkDate(name) {
     const checkDiv = document.querySelector(`#select-${name}-div`)
     let pErrore = document.querySelector(`#select-${name}-div p`)
-
+    
     const dateInput = document.querySelector("#select-date-div input[type='datetime-local']");
     let dateTime = dateInput.value.split('T') || '';
+    console.log(dateTime)
     let dateUser = dateTime[0].split('-') || '';
     let timeUser = dateTime[1].split(':') || '';
     let myDate = new Date(dateUser[0], dateUser[1] -1, dateUser[2], timeUser[0], timeUser[1]);
@@ -1271,7 +1290,8 @@ function checkDate(name) {
             pErrore.textContent = 'Data non valida';
             checkDiv.classList.add('input-errato');
         }
-
+        
+        return checkFlag;
 }
 
 function controllaRadio(name) {
@@ -1282,7 +1302,7 @@ function controllaRadio(name) {
 
     if(checked.length > 0) {
         if(checked[0].id === 'later'){
-            checkDate(name);
+            checkFlag = checkDate(name);
         } else {
             checkFlag = true;
             pErrore.textContent = '';
@@ -1292,19 +1312,23 @@ function controllaRadio(name) {
         pErrore.textContent = 'Il campo è obbligatorio';
         checkDiv.classList.add('input-errato')
     }
-    
     return checkFlag;
 }
 
 function controllaPagamento(ordersList) {
     const myModal = new bootstrap.Modal(document.getElementById("infoModal"));
+    console.log(controllaRadio('date'))
 
     if(checkTelefono('carrello').flag && controllaRadio('pay') && controllaRadio('date') && checkPrivacy('carrello')) {
         myModal.show();
         ordersList.orders = [];
         localStorage.setItem('ORDERS', JSON.stringify(ordersList.orders));
-        controllaOrdini(ordersList)
+        controllaOrdini(ordersList);
+        badgeCounter(ordersList);
         document.querySelector('.card-wrapper').innerHTML = '';
+        document.body.scrollTop = 0; 
+        document.documentElement.scrollTop = 0;
+        document.querySelector('.header').style.transform = `translateY(0%)`;
     } else {
         checkTelefono('carrello');
         controllaRadio('pay');
@@ -1325,10 +1349,6 @@ function controllaOrdini(ordersList) {
         cartEmpty.style.display = 'block';
         cartFull.style.display = 'none';
     }
-
-    document.body.scrollTop = 0; 
-    document.documentElement.scrollTop = 0;
-    document.querySelector('.header').style.transform = `translateY(0%)`;
 }
 
 function main() {
@@ -1379,6 +1399,7 @@ function main() {
             badgeCounter(ordersList);
             logout(usersList);
             myWishlist.displayDish();
+            quantifier();
             addFavorite(myWishlist, arrayPiatti, usersList);
             emptyWishlist(myWishlist);
             addOrder(arrayPiatti, ordersList);
@@ -1414,10 +1435,11 @@ function main() {
             badgeCounter(ordersList);
             logout(usersList);
             slider(arrayPiatti, document.querySelector('.slider-container'), document.querySelector('.modal-wrapper'))
-            quantifier();
+            addFavorite(myWishlist, arrayPiatti, usersList);
             addOrder(arrayPiatti, ordersList, 'carrello');
             displayOrder(ordersList);
             quantifierOrder(ordersList);
+            quantifier();
             document.querySelectorAll(`#select-date-div input[type='radio']`).forEach(elem => elem.addEventListener('change', () => controllaRadio('date')));
             document.querySelectorAll(`#select-pay-div input[type='radio']`).forEach(elem => elem.addEventListener('change', () => controllaRadio('pay')));
             document.querySelector(`#carrello-telefono`).addEventListener('input', () => checkTelefono('carrello'));

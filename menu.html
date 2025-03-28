@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K524GMJNGH"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-K524GMJNGH');
+    </script>
     <title>Menu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +27,7 @@
             <a href="index.html" class="logo-link"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
               <div class="d-flex gap-3">
                 <div class="d-flex d-lg-none align-items-center gap-3">
-                  <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
+                  <li class="nav-item d-none"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
                   <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
                   <li class="nav-item">
                     <div class="dropdown">
@@ -71,7 +78,7 @@
                   </li>
                 </ul>
                 <div class="navbar-nav align-items-center gap-3">
-                  <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
+                  <li class="nav-item d-none"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
                   <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
                   <li class="nav-item">
                     <div class="dropdown">
@@ -91,7 +98,7 @@
 </header>
       
 
-      <section class="container-fluid px-0 filter pt-3 d-lg-none">
+      <section class="container-fluid px-0 filter pt-3 d-lg-none position-fixed bottom-0 bg-light z-1 ">
             <div class="row mx-0">
                 <div class="col-12 px-0">
                     <div class="filter-container d-flex gap-3 overflow-x-scroll allFilters">
@@ -150,11 +157,11 @@
 
       <div class="toast-container position-fixed p-3">
         <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
-          <div class="d-flex">
-            <div class="toast-body">
+          <div class="d-flex align-items-center">
+            <div class="toast-body w-100">
               <span>Piatto</span> aggiunto ai <a href="preferiti.html">Preferiti</a>
             </div>
-            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            <button type="button" class="btn-close p-2" data-bs-dismiss="toast" aria-label="Close"></button>
           </div>
         </div>
       </div>
@@ -170,8 +177,8 @@
               <p>Per poter salvare i piatti nei preferiti devi registrarti o eseguire l'acceso</p>
             </div>
             <div class="modal-footer border-0 bg-secondary d-flex flex-column flex-lg-row">
-              <a href="registrati.html" class="btn btn-outline-primary flex-grow-1 order-1 order-lg-0">Registrati</a>
-              <a href="accedi.html" class="btn btn-primary flex-grow-1 order-0 order-lg-1">Accedi</a>
+              <a href="registrati.html" class="btn btn-outline-primary flex-grow-1 order-1 order-lg-0 d-block">Registrati</a>
+              <a href="accedi.html" class="btn btn-primary flex-grow-1 order-0 order-lg-1 d-block">Accedi</a>
             </div>
           </div>
         </div>

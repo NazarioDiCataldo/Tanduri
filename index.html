@@ -3,8 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+    <!-- <meta name="robots" content="noindex, nofollow"> -->
     <title>Home</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K524GMJNGH"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-K524GMJNGH');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -30,11 +38,11 @@
     </section>
     <header class="container-fluid py-0 px-md-0 bg-white position-sticky top-0 z-3 header">
         <div class="container px-0">
-            <nav class="navbar navbar-expand-lg py-0">
+            <nav class="navbar nav navbar-expand-lg py-0">
                 <a href="index.html" class="logo-link"><img src="img/logo.svg" alt="Logo del brand Tanduri" class="h-100 w-100"></a>
                   <div class="d-flex gap-3">
                     <div class="d-flex d-lg-none align-items-center gap-3">
-                      <li class="nav-item"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
+                      <li class="nav-item d-none"><i class="nav-link py-2 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-2 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
                       <li class="nav-item">
                         <div class="dropdown">
@@ -85,7 +93,7 @@
                       </li>
                     </ul>
                     <div class="navbar-nav align-items-center gap-3">
-                      <li class="nav-item"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
+                      <li class="nav-item d-none"><i class="nav-link py-3 px-1 bi bi-search text-primary icon-size"></i></li>
                       <li class="nav-item"><a class="nav-link py-3 px-1 bi bi-basket3 text-primary icon-size" href="carrello.html"></a></li>
                       <li class="nav-item">
                         <div class="dropdown">
@@ -109,8 +117,8 @@
       <div class="container-fluid px-0">
         <div class="row m-0">
           <div class="col-12 col-lg-6 d-flex flex-column align-items-center align-items-lg-start justify-content-center m-responsive bg-secondary py-5">
-            <h1 class="fs-1 text-primary mb-3 text-center text-lg-start">What is Lorem Ipsum</h1>
-            <p class="mb-3 text-center text-lg-start">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s</p>
+            <h1 class="fs-1 text-primary mb-3 text-center text-lg-start">Il vero sapore dell'India</h1>
+            <p class="mb-3 text-center text-lg-start col-md-8 col-lg-12 px-0">Gusta l'autenticità della cucina indiana con ingredienti freschi e spezie naturali. Un viaggio di sapori che ti farà sentire in India, ad ogni boccone.</p>
             <div class="tripadvisor d-flex flex-column gap-2 mb-4">
               <div class="top d-flex align-items-center gap-3">
                 <p class="mb-0 text-large fw-medium">Excelent</p>
@@ -216,11 +224,11 @@
 
     <div class="toast-container position-fixed p-3">
       <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="d-flex">
-          <div class="toast-body">
+        <div class="d-flex align-items-center">
+          <div class="toast-body w-100">
             <span>Piatto</span> aggiunto ai <a href="preferiti.html">Preferiti</a>
           </div>
-          <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+          <button type="button" class="btn-close p-2" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
       </div>
     </div>
